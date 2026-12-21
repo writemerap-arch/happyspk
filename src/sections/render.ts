@@ -311,7 +311,7 @@ export function menu(cfg: ClientConfig, builderHtml = '', dealsHtml = '') {
             ...(builderHtml ? [{ id: 'builder', href: '#builder', name: 'Build your own', n: '★' }] : []),
             ...lists.map((c) => ({ id: c.id, href: `#cat-${c.id}`, name: c.name, n: String(c.items.length) })),
           ]
-            .map((t, i) => `<a href="${t.href}" class="tab${i === 0 ? ' is-active' : ''}" data-tab="${t.id}">${esc(t.name)}<sup>${t.n}</sup></a>`)
+            .map((t, i) => `<a href="${t.href}" class="tab${i === 0 ? ' is-active' : ''}" data-tab="${t.id}">${esc(t.name.replace(/\.$/, ''))}<sup>${t.n}</sup></a>`)
             .join('')}
         </div>
       </nav>

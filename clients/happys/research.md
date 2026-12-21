@@ -1,63 +1,39 @@
-# Happy's: research notes
+# Happy's: sources
 
-Gathered from public listings, December 2026. **Confirm the items under "Ask the owner" before showing the demo.**
-Open the site with `?review` at the end of the URL to see every guessed field outlined in red.
+Everything on the site comes from Happy's own channels (December 2026):
+their Instagram **@happyspakistan** (the "MENU" story highlight and posts) and their Facebook page **HappysPakistan**.
 
-## Brand (from their shop sign, Google photos and posters)
+## Brand
 
 | | |
 |---|---|
-| Name | Happy's (Google also shows "happys") |
-| Logo | Pink/magenta burger with a small yellow crown, a white bold italic "HAPPY'S" wordmark, a yellow smile swoosh underneath. `assets/logo.svg` is a **vector recreation** (the wordmark text uses `currentColor`, so it's white on the dark site and dark in the admin). Ask for the original file. |
-| Mascot / badge | The burger icon on its own → `assets/mascot.svg` |
-| Navy (background) | `#0a1029`, from the night-lit shop sign |
-| Yellow (primary: buttons, prices) | `#ffc414`, the smile and crown |
-| Hot pink (accent: stamps, band, footer) | `#ec1c7c`, the burger icon |
-| Fonts | Wordmark: a heavy italic geometric sans, matched with **Montserrat Black Italic**. Posters ("NOW OPENING GUJRAT"): tall condensed sans, matched with **Anton**. Both free Google fonts, self-hosted via @fontsource. |
-| Theme | `happy-pop` in `src/themes/index.ts` (+ `[data-theme='happy-pop']` rules at the end of `src/styles.css`) |
-| In-store menu board | "Choose your burger → Choose a sauce → Make it better → Make it a meal" (seen in a Google photo, items unreadable). The site only offers items from their listing: sauce dips, fries/combo/loaded fries, sides and drinks, at menu prices. |
+| Logo | Red burger with yellow sparks, white bold italic "HAPPY'S", yellow smile. `assets/logo.svg` is a vector redraw (white parts use `currentColor`, so it turns dark on the light admin). Ask for the original file. |
+| Black (backgrounds) | `#0b0b0b`, their menu board and posters |
+| Red (accent) | `#e31e24`, sampled from the logo and the Chicken Strips poster (white text on it: 4.7:1) |
+| Yellow (primary: prices, buttons) | `#fcd403`, sampled from the posters' price blocks and the smile |
+| Type | Menu board headings: heavy, wide-tracked caps ending in a full stop ("CHOOSE YOUR BURGER.") → **Montserrat 900**. Poster accent words ("Introducing", "Special", "Deal") are a brush script → **Kaushan Script**. Both free, self-hosted via @fontsource. |
+| Tagline | "Making you happy" (menu board); bio: "Most sauciest & tastiest Burgers and Wraps in the town." |
 
-## Menu (Snabb listing, PKR)
+## Menu (Instagram "MENU" highlight)
 
-Happy Burgers: Happy Fillet 632 · Happy Zinger 600 · Happy Grill 576 · Jumbo Patty 496
-Chicken Strips (4 with fries and dip) 600
-Wraps: Happy Tortilla Wrap 648 · Happy Grill Wrap 632
-Fries: Fries 240 · Fries & Drink Combo 296 · Loaded Fries 648
-Wings + Dip 504 · Nuggets + Dip 408
-Sauce dips: Atomic, Chipotle, Garlic Mayo 64 each
-Drinks (500 ml): Pepsi, 7up, Mountain Dew 104 each
+- **Choose your burger:** Fillet 620 · Zinger 600 · Grill 580 · Patty 470 · Tortilla Wrap 660 · Grill Wrap 640
+- **Choose a sauce:** Atomic, Chipotle, Garlic, Carolina, 50 each
+- **Make it better:** Corn, Jalapeño, Pickled Cucumber, Extra Cheese, Black Olives, 50 each
+- **Make it a meal:** Fries 220 · Loaded Fries 650 · Wings + Dip 499 · Nuggets + Dip 350 · Water (300 ml) 60 · Add a Drink (500 ml) 110 · Add Fries & Drinks 290 ("Best")
+- **Chicken Strips** 599 (post, October 2025)
+- **Delicious Burger Deal** 1,999, was 2,330: 1 Fillet, 1 Zinger, 1 Loaded Fries, 1.5 L drink (post, May 2026)
 
-Foodpanda shows higher prices (e.g. Happy Fillet 790, Happy Zinger 750, Happy Grill 720, Jumbo Patty 620, with a 5% discount). Those include the app's markup, so the site uses the Snabb prices. **Confirm the in-store prices.**
+Item descriptions are short lines based on the item names and their posts. Ramadan deals (1,199 and 1,399) and older deals (Meal for Four, 12 pc Hot Wings) are seasonal or from 2020-21, so they're not on the site.
 
-Only these items are on the site. Descriptions are reworded from the listing. Facebook, Instagram and TikTok pages could not be read automatically, so nothing was taken from them.
+## Contact
 
-## Location, contact, hours
+- Phones: **053 353 1000**, **0325 353 1000**
+- Address: Near Bank Alfalah, GTS Chowk, Shah Hussain Road, Gujrat 50700
+- Hours: 2:00 PM to 12:00 AM (Facebook cover). Ramadan: 5:00 PM to 3:00 AM.
+- Services: takeaway and home delivery ("Delivering door to door")
 
-- Chowk, near Bank Alfalah GTS, Shah Hussain Road, Gujrat (by GT Road, Sargodha Road and Railway Road). Coordinates about 32.5696, 74.0725.
-- Google: 4.2 stars, 1,652 reviews, PKR 1,000–2,000 per person, "Opens 1 PM", busiest around 5 PM to 12 AM.
-- Phone **053-3531000** came from a search summary only. Not verified.
-- Closing time is a guess (1:00 AM every day).
+## Still to get from the owner
 
-## Ask the owner
-
-1. Phone and WhatsApp numbers. With WhatsApp, set `ordering.mode: 'whatsapp'` and `shop.store.whatsapp`.
-2. Exact opening hours for each day.
-3. The "Make it better" extras and "Make it a meal" deals on their board. They are not on the site until we have the items and prices.
-4. Current in-store prices.
-5. Original logo file and their own food photos. The burger photos are free Pexels chicken-burger photos (`assets/stock/CREDITS.md`), shown without a stand-in label.
-6. A short video of one of their burgers for the scroll animation (the current clip is a free Pexels burger clip, shown without a credit; see AI-VIDEO.md).
-7. Delivery areas, fees and minimum order (placeholders in `shop.store.zones`), wallet numbers, rider names, promo code (`HAPPY10` is a placeholder).
-8. Real reviews to quote. The reviews section is switched off until some are added.
-9. Instagram / Facebook / TikTok handles and hashtags (`#StayHappy` and `#HappysGujrat` are placeholders). A Facebook page "HappysPakistan" exists but wasn't confirmed as theirs.
-
-## Sources
-
-- Snabb listing (menu, prices, address, coordinates): https://snabb.pk/gujrat/shah-hussain/happy-s
-- Foodpanda listing (prices; the page blocks automated reading): https://www.foodpanda.pk/restaurant/hyoj/happys-hyoj
-- Google Search panel for "happys" (rating, reviews, opening time, photos of the sign and menu board), from the owner's screenshot
-
-## Client-ready polish (design review)
-
-Removed for the pitch: stand-in photo labels, the video credit, the "Concept demo" ribbon and footer credit, review outlines,
-numbering tags, the always-on "open" dot, scroll cues, the "confirm with the restaurant" footnote and every en/em dash.
-JazzCash and Easypaisa are switched off until the real account numbers are in (Admin → Settings turns them on).
+1. Their own food photos and logo file. The site uses free Pexels photos (`assets/stock/CREDITS.md`) and a free Pexels burger clip for the scroll animation.
+2. Delivery areas, fees and minimum order (`shop.store.zones` are placeholders), JazzCash / Easypaisa numbers (wallets are off), WhatsApp number, rider names.
+3. Real customer reviews (the reviews section is off).

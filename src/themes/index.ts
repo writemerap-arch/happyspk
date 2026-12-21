@@ -105,39 +105,40 @@ export const themes: Record<ThemeName, ThemeTokens> = {
   },
 
   /**
-   * Bright fast-food pop: night-navy signage, sunshine-yellow buttons, hot-pink stamps.
-   * Poster headlines in a tall condensed face, wordmark-style italic black headings.
+   * Happy's (Gujrat), taken from their menu board, logo and posters:
+   * black boards, logo red, price yellow, wide-tracked black Montserrat and a brush script.
    */
   'happy-pop': {
     colors: {
-      bg: '#0a1029',
-      bg2: '#0f1739',
-      surface: '#16204a',
-      ink: '#fff8ee',
-      ink2: '#a9b2d8',
-      primary: '#ffc414',
-      onPrimary: '#0a1029',
-      accent: '#d6156e',
-      highlight: '#ff6fb1',
-      line: 'rgba(255,248,238,.14)',
+      bg: '#0b0b0b',
+      bg2: '#121212',
+      surface: '#1a1a1a',
+      ink: '#f7f5f0',
+      ink2: '#b4b0a8',
+      primary: '#fcd403',
+      onPrimary: '#0b0b0b',
+      accent: '#e31e24',
+      highlight: '#ffffff',
+      line: 'rgba(255,255,255,.12)',
     },
     fonts: {
-      display: "'Anton', Impact, 'Arial Narrow', sans-serif",
+      display: "'Montserrat', system-ui, sans-serif",
       heading: "'Montserrat', system-ui, sans-serif",
       body: "'Montserrat', system-ui, sans-serif",
       mono: "'Montserrat', system-ui, sans-serif",
       headingWeight: 900,
     },
-    radius: '14px',
-    grain: 0.035,
+    radius: '10px',
+    grain: 0.05,
     loadFonts: () =>
       Promise.all([
-        import('@fontsource/anton/400.css'),
         import('@fontsource/montserrat/500.css'),
         import('@fontsource/montserrat/600.css'),
         import('@fontsource/montserrat/700.css'),
+        import('@fontsource/montserrat/800.css'),
         import('@fontsource/montserrat/900.css'),
         import('@fontsource/montserrat/900-italic.css'),
+        import('@fontsource/kaushan-script/400.css'),
       ]),
   },
 };
