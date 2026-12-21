@@ -142,6 +142,16 @@ const config: ClientConfig = {
           { id: 'grill-wrap', name: 'Grill Wrap', price: 640, groups: burgerGroups, photo: stock('grill-wrap') },
         ],
       },
+      // from their Instagram posts (not on the menu board)
+      {
+        id: 'deals',
+        name: 'New & deals.',
+        layout: 'list',
+        items: [
+          { id: 'burger-deal', name: 'Delicious Burger Deal', desc: '1 Fillet Burger, 1 Zinger Burger, 1 Loaded Fries, 1.5 L Cold Drink', price: 1999, was: 2330, tags: ['Deal'] },
+          { id: 'chicken-strips', name: 'Chicken Strips', desc: 'Crispy on the outside, tender on the inside', price: 599, groups: ['sauce'], photo: stock('chicken-strips'), tags: ['New'] },
+        ],
+      },
       {
         id: 'sauces',
         name: 'Choose a sauce.',
@@ -232,8 +242,8 @@ const config: ClientConfig = {
       upsell: ['fries-drinks', 'loaded-fries', 'nuggets'],
       announcement: 'Delivering door to door · Cash on delivery',
       banners: [
-        { id: 'fillet', title: 'Fillet', sub: 'Choose your burger, choose a sauce, make it better.', image: stock('happy-fillet'), itemId: 'fillet', cta: 'Order a Fillet', active: true },
-        { id: 'wraps', title: 'Tortilla Wrap', sub: 'Or the Grill Wrap. Same sauces, same extras.', image: stock('tortilla-wrap'), itemId: 'tortilla-wrap', cta: 'Order a wrap', active: true },
+        { id: 'burger-deal', title: 'Delicious Burger Deal', sub: '1 Fillet, 1 Zinger, 1 Loaded Fries and a 1.5 L cold drink. Rs 1,999 instead of Rs 2,330.', image: stock('happy-zinger'), itemId: 'burger-deal', cta: 'Get the deal', active: true },
+        { id: 'strips', title: 'Introducing Chicken Strips', sub: 'Crispy on the outside, tender on the inside. Rs 599.', image: stock('chicken-strips'), itemId: 'chicken-strips', cta: 'Try the strips', active: true },
         { id: 'meal', title: 'Make it a meal', sub: 'Add fries & drinks to any burger for Rs 290.', image: stock('jumbo-patty'), itemId: 'fries-drinks', cta: 'Add fries & drinks', active: true },
       ],
     },

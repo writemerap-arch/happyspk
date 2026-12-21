@@ -16,14 +16,14 @@ their Instagram **@happyspakistan** (the "MENU" story highlight and posts) and t
 
 ## Menu (Instagram "MENU" highlight)
 
-The site's menu is this board, exactly: same four sections, item names and prices, with no descriptions or extra items added.
+The site's menu is this board, exactly: same four sections, item names and prices, with no descriptions added.
 
 - **Choose your burger:** Fillet 620 · Zinger 600 · Grill 580 · Patty 470 · Tortilla Wrap 660 · Grill Wrap 640
 - **Choose a sauce:** Atomic, Chipotle, Garlic, Carolina, 50 each
 - **Make it better:** Corn, Jalapeño, Pickled Cucumber, Extra Cheese, Black Olives, 50 each
 - **Make it a meal:** Fries 220 · Loaded Fries 650 · Wings + Dip 499 · Nuggets + Dip 350 · Water (300 ml) 60 · Add a Drink (500 ml) 110 · Add Fries & Drinks 290 ("Best")
-Not on the board, so not on the site (add them if the owner wants): Chicken Strips 599 (post, October 2025);
-Delicious Burger Deal 1,999, was 2,330 (post, May 2026); Ramadan deals (1,199 and 1,399); Meal for Four and 12 pc Hot Wings (2020-21).
+Also on the site, from their posts (section "New & deals"): Chicken Strips 599 (October 2025) and the
+Delicious Burger Deal 1,999, was 2,330 (May 2026). Not on the site: Ramadan deals (1,199 and 1,399), Meal for Four and 12 pc Hot Wings (2020-21).
 
 ## Contact
 
