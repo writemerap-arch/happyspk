@@ -19,7 +19,8 @@ const frames = (size: 'desktop' | 'mobile') =>
     .map(([, v]) => v);
 
 const STAND_IN = 'Stand-in photo · Pexels';
-const burgerGroups = ['sauce', 'better', 'meal'];
+// every option below is a real item from their menu, at its menu price
+const burgerGroups = ['sauce', 'meal', 'side', 'drink'];
 
 const config: ClientConfig = {
   slug: 'happys',
@@ -33,7 +34,8 @@ const config: ClientConfig = {
   mascot,
   currency: 'PKR',
   hashtags: ['#StayHappy', '#HappysGujrat'],
-  sections: ['hero', 'anatomy', 'signatures', 'menu', 'reviews', 'visit'],
+  // no reviews section until real Google reviews are copied in (research.md)
+  sections: ['hero', 'anatomy', 'signatures', 'menu', 'visit'],
   copy: {
     shotLabel: 'Nº',
     viewPhoto: 'Take a closer look',
@@ -57,10 +59,10 @@ const config: ClientConfig = {
     sub: 'Crunchy fillet, zinger and grilled chicken burgers on buttered sesame buns, with fresh iceberg and our own sauces. Wraps, wings and loaded fries too.',
     ctas: [
       { label: 'Order online', href: '#menu', style: 'solid' },
-      { label: 'Build your burger', href: '#builder', style: 'ghost' },
+      { label: 'Make it a meal', href: '#builder', style: 'ghost' },
     ],
     burger: 'happy-zinger',
-    marquee: ['Choose your burger', 'Choose a sauce', 'Make it better', 'Make it a meal', 'Atomic · Chipotle · Garlic Mayo', 'Delivery across Gujrat'],
+    marquee: ['Happy Fillet', 'Happy Zinger', 'Happy Grill', 'Jumbo Patty', 'Atomic · Chipotle · Garlic Mayo', 'Wraps · Wings · Nuggets · Loaded Fries'],
   },
 
   anatomy: {
@@ -70,8 +72,8 @@ const config: ClientConfig = {
     callouts: [
       { y: 0.2, side: 'left', title: 'Sesame bun', note: 'Buttered and toasted' },
       { y: 0.42, side: 'left', title: 'Soft and golden', note: 'Holds up to the last bite' },
-      { y: 0.6, side: 'left', title: 'Melted cheese', note: 'Draped on while it’s hot' },
-      { y: 0.73, side: 'left', title: 'The patty', note: 'Crunchy outside, juicy inside' },
+      { y: 0.6, side: 'left', title: 'Fresh iceberg', note: 'Crisp and cold' },
+      { y: 0.73, side: 'left', title: 'The chicken', note: 'Fillet, zinger, grilled or jumbo patty' },
       { y: 0.86, side: 'left', title: 'Our sauces', note: 'Atomic, chipotle or garlic mayo' },
     ],
   },
@@ -86,56 +88,45 @@ const config: ClientConfig = {
   menu: {
     kicker: 'The menu',
     title: 'Everything on the board',
-    sub: 'Tap a burger to choose a sauce, make it better or make it a meal, then order for delivery or pickup. Cash on delivery, JazzCash or Easypaisa.',
+    sub: 'Tap a burger to add a sauce dip, fries, a side or a drink, then order for delivery or pickup. Cash on delivery, JazzCash or Easypaisa.',
     builder: {
-      kicker: 'Like the board in store',
-      title: 'Build your Happy’s',
-      sub: 'Choose your burger, choose a sauce, make it better, make it a meal. Your ticket prints as you go.',
-      item: 'happys-your-way',
-      verify: 'Burger prices are from their listing. The "make it better" extras and their prices are placeholders: copy them from the menu board in store',
+      kicker: 'Make it a meal',
+      title: 'Build your Happy Fillet',
+      sub: 'Add a sauce dip, fries, a side and a drink from the menu. Your ticket prints as you go.',
+      item: 'happy-fillet',
     },
-    // Laid out like their in-store board: choose your burger → choose a sauce → make it better → make it a meal
+    // Options a customer can add to an item. Every one is a real item from their menu, at its menu price.
     groups: [
       {
-        id: 'burger', name: 'Choose your burger', min: 1, max: 1,
-        // priced as the difference from the Jumbo Patty, so each total matches the menu price
+        id: 'sauce', name: 'Choose a sauce', hint: 'Sauce dips · up to 3', min: 0, max: 3,
         options: [
-          { id: 'jumbo', name: 'Jumbo Patty', price: 0 },
-          { id: 'grill', name: 'Happy Grill', price: 80 },
-          { id: 'zinger', name: 'Happy Zinger', price: 104 },
-          { id: 'fillet', name: 'Happy Fillet', price: 136 },
+          { id: 'atomic', name: 'Atomic Sauce Dip', price: 64, max: 3 },
+          { id: 'chipotle', name: 'Chipotle Sauce Dip', price: 64, max: 3 },
+          { id: 'garlic-mayo', name: 'Garlic Mayo Dip', price: 64, max: 3 },
         ],
       },
       {
-        id: 'sauce', name: 'Choose a sauce', hint: 'Extra dips · up to 3', min: 0, max: 3,
+        id: 'meal', name: 'Make it a meal', min: 0, max: 2,
         options: [
-          { id: 'atomic', name: 'Atomic sauce', price: 64, max: 3 },
-          { id: 'chipotle', name: 'Chipotle sauce', price: 64, max: 3 },
-          { id: 'garlic-mayo', name: 'Garlic mayo', price: 64, max: 3 },
+          { id: 'fries-drink', name: 'Fries & Drink Combo', price: 296 },
+          { id: 'fries', name: 'Fries', price: 240 },
+          { id: 'loaded', name: 'Loaded Fries', price: 648 },
         ],
       },
       {
-        id: 'better', name: 'Make it better', min: 0, max: 4,
+        id: 'side', name: 'Add a side', min: 0, max: 3,
         options: [
-          { id: 'cheese', name: 'Cheese slice', price: 80, max: 2 },
-          { id: 'jalapenos', name: 'Jalapeños', price: 60, max: 1 },
-          { id: 'extra-fillet', name: 'Extra chicken fillet', price: 300, max: 1 },
-        ],
-      },
-      {
-        id: 'meal', name: 'Make it a meal', hint: 'Optional · choose 1', min: 0, max: 1,
-        options: [
-          { id: 'fries-drink', name: 'Fries + 500 ml drink', price: 296 },
-          { id: 'drink', name: '500 ml drink', price: 104 },
-          { id: 'loaded', name: 'Loaded fries + 500 ml drink', price: 700 },
+          { id: 'nuggets', name: 'Nuggets + Dip', price: 408 },
+          { id: 'wings', name: 'Wings + Dip', price: 504 },
+          { id: 'strips', name: 'Chicken Strips', price: 600 },
         ],
       },
       {
         id: 'dip', name: 'Add a dip', min: 0, max: 3,
         options: [
-          { id: 'atomic', name: 'Atomic sauce', price: 64, max: 3 },
-          { id: 'chipotle', name: 'Chipotle sauce', price: 64, max: 3 },
-          { id: 'garlic-mayo', name: 'Garlic mayo', price: 64, max: 3 },
+          { id: 'atomic', name: 'Atomic Sauce Dip', price: 64, max: 3 },
+          { id: 'chipotle', name: 'Chipotle Sauce Dip', price: 64, max: 3 },
+          { id: 'garlic-mayo', name: 'Garlic Mayo Dip', price: 64, max: 3 },
         ],
       },
       {
@@ -158,13 +149,13 @@ const config: ClientConfig = {
           {
             id: 'happy-fillet', name: 'Happy Fillet', alias: 'Half a pound of crunch', price: 632, featured: true, heat: 0, groups: burgerGroups,
             desc: 'Half a pound of chicken, coated in egg, milk and breadcrumbs, fried golden, on a buttered bun with fresh iceberg and our sauces.',
-            photo: stock('happy-fillet'), photoCredit: STAND_IN, tags: ['Best seller', 'Crispy'],
+            photo: stock('happy-fillet'), photoCredit: STAND_IN, tags: ['Fillet'],
             verify: 'Description from their listing. Photo is a stock stand-in: replace with theirs',
           },
           {
-            id: 'happy-zinger', name: 'Happy Zinger', alias: 'Spiced and shattering', price: 600, featured: true, heat: 1, groups: burgerGroups,
+            id: 'happy-zinger', name: 'Happy Zinger', alias: 'Spiced and shattering', price: 600, featured: true, heat: 0, groups: burgerGroups,
             desc: '180–200 g of chicken thigh in a flour coat with continental spices, on a buttered bun with fresh iceberg and our sauces.',
-            photo: stock('happy-zinger'), photoCredit: STAND_IN, tags: ['Zinger', 'Spicy'],
+            photo: stock('happy-zinger'), photoCredit: STAND_IN, tags: ['Zinger'],
             verify: 'Description from their listing. Photo is a stock stand-in: replace with theirs',
           },
           {
@@ -176,14 +167,8 @@ const config: ClientConfig = {
           {
             id: 'jumbo-patty', name: 'Jumbo Patty', alias: 'Five whole inches', price: 496, featured: true, heat: 0, groups: burgerGroups,
             desc: 'A jumbo 5-inch chicken patty on a buttered bun with fresh iceberg and our sauces.',
-            photo: stock('jumbo-patty'), photoCredit: STAND_IN, tags: ['Value'],
+            photo: stock('jumbo-patty'), photoCredit: STAND_IN, tags: ['Patty'],
             verify: 'Description from their listing. Photo is a stock stand-in: replace with theirs',
-          },
-          {
-            id: 'happys-your-way', name: 'Happy’s Your Way', alias: 'Straight off the board', price: 496, heat: 0, groups: ['burger', 'sauce', 'better', 'meal'],
-            desc: 'Choose your burger, choose a sauce, make it better and make it a meal, just like the board in store.',
-            photo: stock('happys-your-way'), photoCredit: STAND_IN, tags: ['Build your own'],
-            verify: 'A build-your-own entry made from their menu board. Confirm they take orders this way',
           },
         ],
       },
@@ -203,7 +188,7 @@ const config: ClientConfig = {
         layout: 'list',
         items: [
           { id: 'chicken-strips', name: 'Chicken Strips', desc: '4 strips with fries and a sauce dip', price: 600, groups: ['dip', 'drink'] },
-          { id: 'wings', name: 'Wings + Dip', desc: 'Battered and fried, with a dip', price: 504, groups: ['dip', 'drink'], heat: 1 },
+          { id: 'wings', name: 'Wings + Dip', desc: 'Battered and fried, with a dip', price: 504, groups: ['dip', 'drink'] },
           { id: 'nuggets', name: 'Nuggets + Dip', desc: 'With a dip', price: 408, groups: ['dip', 'drink'] },
         ],
       },
@@ -215,7 +200,7 @@ const config: ClientConfig = {
         items: [
           { id: 'fries', name: 'Fries', desc: '9 mm French fries', price: 240, groups: ['dip', 'drink'] },
           { id: 'fries-drink-combo', name: 'Fries & Drink Combo', desc: 'Fries with a 500 ml drink', price: 296, groups: ['dip'] },
-          { id: 'loaded-fries', name: 'Loaded Fries', desc: 'Fries piled with toppings and sauce', price: 648, groups: ['dip', 'drink'], tags: ['Loaded'] },
+          { id: 'loaded-fries', name: 'Loaded Fries', desc: 'Loaded fries, served 1', price: 648, groups: ['dip', 'drink'], tags: ['Loaded'] },
         ],
       },
       {
@@ -224,8 +209,8 @@ const config: ClientConfig = {
         blurb: 'In a dip',
         layout: 'list',
         items: [
-          { id: 'atomic-sauce', name: 'Atomic Sauce Dip', price: 64, heat: 2 },
-          { id: 'chipotle-sauce', name: 'Chipotle Sauce Dip', price: 64, heat: 1 },
+          { id: 'atomic-sauce', name: 'Atomic Sauce Dip', price: 64 },
+          { id: 'chipotle-sauce', name: 'Chipotle Sauce Dip', price: 64 },
           { id: 'garlic-mayo-sauce', name: 'Garlic Mayo Dip', price: 64 },
         ],
       },
@@ -293,8 +278,8 @@ const config: ClientConfig = {
       announcement: 'Cash on delivery across Gujrat · JazzCash and Easypaisa accepted',
       banners: [
         { id: 'fillet', title: 'Happy Fillet', sub: 'Half a pound of golden, crunchy chicken. Our best seller.', image: stock('happy-fillet'), itemId: 'happy-fillet', cta: 'Get happy', active: true },
-        { id: 'build', title: 'Build your Happy’s', sub: 'Choose your burger, choose a sauce, make it better, make it a meal.', image: stock('happys-your-way'), itemId: 'happys-your-way', cta: 'Start building', active: true },
-        { id: 'meal', title: 'Make it a meal', sub: 'Fries and a 500 ml drink with any burger for PKR 296.', image: stock('happy-zinger'), itemId: 'happy-zinger', cta: 'Order a meal', active: true },
+        { id: 'zinger', title: 'Happy Zinger', sub: 'Chicken thigh in a spiced flour coat, on a buttered bun.', image: stock('happy-zinger'), itemId: 'happy-zinger', cta: 'Order a Zinger', active: true },
+        { id: 'combo', title: 'Fries & Drink Combo', sub: 'Fries with a 500 ml drink for PKR 296. Add it to any burger.', image: stock('jumbo-patty'), itemId: 'fries-drink-combo', cta: 'Add the combo', active: true },
       ],
     },
     private: {
@@ -307,12 +292,8 @@ const config: ClientConfig = {
   reviews: {
     kicker: 'Happy customers',
     title: '4.2 stars from 1,650+ reviews',
-    // placeholders written to show the layout: swap in real Google reviews (first name + initial)
+    // add real Google reviews (first name + initial), then put 'reviews' back in `sections`
     items: [
-      { quote: 'The Happy Fillet is massive and stays crunchy to the last bite.', author: 'Sample review' },
-      { quote: 'Atomic sauce is the real deal. Get it on everything.', author: 'Sample review' },
-      { quote: 'Our go-to late-night spot near GTS Chowk.', author: 'Sample review' },
-      { quote: 'Grill wrap is juicy and filling for the price.', author: 'Sample review' },
     ],
   },
 

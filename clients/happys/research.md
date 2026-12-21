@@ -15,7 +15,7 @@ Open the site with `?review` at the end of the URL to see every guessed field ou
 | Hot pink (accent: stamps, band, footer) | `#ec1c7c`, the burger icon |
 | Fonts | Wordmark: a heavy italic geometric sans, matched with **Montserrat Black Italic**. Posters ("NOW OPENING GUJRAT"): tall condensed sans, matched with **Anton**. Both free Google fonts, self-hosted via @fontsource. |
 | Theme | `happy-pop` in `src/themes/index.ts` (+ `[data-theme='happy-pop']` rules at the end of `src/styles.css`) |
-| In-store menu board | "Choose your burger → Choose a sauce → Make it better → Make it a meal". The build-your-own and the burger options follow it. |
+| In-store menu board | "Choose your burger → Choose a sauce → Make it better → Make it a meal" (seen in a Google photo, items unreadable). The site only offers items from their listing: sauce dips, fries/combo/loaded fries, sides and drinks, at menu prices. |
 
 ## Menu (Snabb listing, PKR)
 
@@ -29,7 +29,7 @@ Drinks (500 ml): Pepsi, 7up, Mountain Dew 104 each
 
 Foodpanda shows higher prices (e.g. Happy Fillet 790, Happy Zinger 750, Happy Grill 720, Jumbo Patty 620, with a 5% discount). Those include the app's markup, so the site uses the Snabb prices. **Confirm the in-store prices.**
 
-Descriptions are reworded from the listing. "Happy's Your Way" is a build-your-own entry made from the menu board.
+Only these items are on the site. Descriptions are reworded from the listing. Facebook, Instagram and TikTok pages could not be read automatically, so nothing was taken from them.
 
 ## Location, contact, hours
 
@@ -42,12 +42,12 @@ Descriptions are reworded from the listing. "Happy's Your Way" is a build-your-o
 
 1. Phone and WhatsApp numbers. With WhatsApp, set `ordering.mode: 'whatsapp'` and `shop.store.whatsapp`.
 2. Exact opening hours for each day.
-3. The "Make it better" extras on the board and their prices (placeholders: cheese slice 80, jalapeños 60, extra chicken fillet 300), and the "Make it a meal" prices (the site uses the Fries & Drink Combo price, 296).
+3. The "Make it better" extras and "Make it a meal" deals on their board. They are not on the site until we have the items and prices.
 4. Current in-store prices.
 5. Original logo file and their own food photos. All burger cards use stock stand-ins (`assets/stock/CREDITS.md`); two of them (Happy Grill, Jumbo Patty) show beef, not chicken.
 6. A short video of one of their burgers for the scroll animation (the current clip is a stand-in beef burger; see AI-VIDEO.md).
 7. Delivery areas, fees and minimum order (placeholders in `shop.store.zones`), wallet numbers, rider names, promo code (`HAPPY10` is a placeholder).
-8. Real reviews to quote. The four on the site are labelled "Sample review" and must be replaced or removed.
+8. Real reviews to quote. The reviews section is switched off until some are added.
 9. Instagram / Facebook / TikTok handles and hashtags (`#StayHappy` and `#HappysGujrat` are placeholders). A Facebook page "HappysPakistan" exists but wasn't confirmed as theirs.
 
 ## Sources
