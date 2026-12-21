@@ -27,7 +27,7 @@ export function builderMarkup(cfg: ClientConfig, catalog: Catalog) {
       </div>
     </div>
     <div class="builder__panel">
-      <p class="kicker">${esc(b.kicker)}</p>
+      ${b.kicker ? `<p class="kicker">${esc(b.kicker)}</p>` : ''}
       <h3 class="h3">${esc(b.title)}</h3>
       <p class="builder__sub">${esc(b.sub)}</p>
       <div class="builder__base"><b>${esc(item.name)}</b><span>${esc(item.desc ?? '')}</span><em>${money(cfg, item.price)}</em></div>

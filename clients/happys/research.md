@@ -44,8 +44,8 @@ Only these items are on the site. Descriptions are reworded from the listing. Fa
 2. Exact opening hours for each day.
 3. The "Make it better" extras and "Make it a meal" deals on their board. They are not on the site until we have the items and prices.
 4. Current in-store prices.
-5. Original logo file and their own food photos. All burger cards use stock stand-ins (`assets/stock/CREDITS.md`); two of them (Happy Grill, Jumbo Patty) show beef, not chicken.
-6. A short video of one of their burgers for the scroll animation (the current clip is a stand-in beef burger; see AI-VIDEO.md).
+5. Original logo file and their own food photos. The burger photos are free Pexels chicken-burger photos (`assets/stock/CREDITS.md`), shown without a stand-in label.
+6. A short video of one of their burgers for the scroll animation (the current clip is a free Pexels burger clip, shown without a credit; see AI-VIDEO.md).
 7. Delivery areas, fees and minimum order (placeholders in `shop.store.zones`), wallet numbers, rider names, promo code (`HAPPY10` is a placeholder).
 8. Real reviews to quote. The reviews section is switched off until some are added.
 9. Instagram / Facebook / TikTok handles and hashtags (`#StayHappy` and `#HappysGujrat` are placeholders). A Facebook page "HappysPakistan" exists but wasn't confirmed as theirs.
@@ -55,3 +55,9 @@ Only these items are on the site. Descriptions are reworded from the listing. Fa
 - Snabb listing (menu, prices, address, coordinates): https://snabb.pk/gujrat/shah-hussain/happy-s
 - Foodpanda listing (prices; the page blocks automated reading): https://www.foodpanda.pk/restaurant/hyoj/happys-hyoj
 - Google Search panel for "happys" (rating, reviews, opening time, photos of the sign and menu board), from the owner's screenshot
+
+## Client-ready polish (design review)
+
+Removed for the pitch: stand-in photo labels, the video credit, the "Concept demo" ribbon and footer credit, review outlines,
+numbering tags, the always-on "open" dot, scroll cues, the "confirm with the restaurant" footnote and every en/em dash.
+JazzCash and Easypaisa are switched off until the real account numbers are in (Admin → Settings turns them on).

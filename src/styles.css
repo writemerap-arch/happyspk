@@ -734,3 +734,27 @@ body.review .row[data-verify], body.review .phone[data-verify] { position: relat
 [data-theme='happy-pop'] .footer .btn--solid { background: var(--primary); color: var(--on-primary); }
 [data-theme='happy-pop'] .nav__logo { width: 124px; }
 @media (max-width: 760px) { [data-theme='happy-pop'] .nav__logo { width: 92px; } }
+/* client-ready polish: no numbering tags, no always-on status dot */
+[data-theme='happy-pop'] .card__file,
+[data-theme='happy-pop'] .eyebrow .dot { display: none; }
+[data-theme='happy-pop'] .hero__title .line:last-child > span::after { left: 0; }
+/* 4 burgers: the last card also goes wide (flipped), so the grid closes as a bento with no empty slot */
+@media (min-width: 1100px) {
+  [data-theme='happy-pop'] .cards > .card:nth-child(4):last-child { grid-column: span 2; display: grid; grid-template-columns: 1fr 1.15fr; }
+  [data-theme='happy-pop'] .cards > .card:nth-child(4):last-child .card__media { order: 2; aspect-ratio: auto; min-height: 100%; }
+  [data-theme='happy-pop'] .cards > .card:nth-child(4):last-child .card__name { font-size: 2.6rem; }
+  [data-theme='happy-pop'] .cards > .card:nth-child(4):last-child .card__body { padding: 32px; justify-content: center; }
+}
+/* 5 price lists close as 3 + 2 with no empty slot */
+@media (min-width: 1100px) {
+  [data-theme='happy-pop'] .lists:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  [data-theme='happy-pop'] .lists:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  [data-theme='happy-pop'] .lists:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+}
+/* footer: the brand smile, big, so the closing block isn't half empty */
+[data-theme='happy-pop'] .footer { position: relative; }
+[data-theme='happy-pop'] .footer::after {
+  content: ''; position: absolute; right: clamp(20px, 7vw, 120px); top: 50%; width: min(40vw, 560px); aspect-ratio: 200 / 30; transform: translateY(-10%) rotate(-5deg);
+  background: var(--smile) center / 100% 100% no-repeat; pointer-events: none;
+}
+@media (max-width: 760px) { [data-theme='happy-pop'] .footer::after { top: auto; bottom: 36px; width: 62vw; transform: rotate(-5deg); } }

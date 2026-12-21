@@ -24,6 +24,9 @@ export const aliasLine = (cfg: ClientConfig, alias: string) => {
   return aka ? `${esc(aka)} “${esc(alias)}”` : esc(alias);
 };
 
+/** a section's small label above its heading; left out when empty */
+const kicker = (text?: string) => (text ? `<p class="kicker">${esc(text)}</p>` : '');
+
 const verify = (note?: string) => (note ? ` data-verify="${esc(note)}"` : '');
 
 const chili = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 3c-.6 1.3-.3 2.4.4 3.1-2.6.2-4.3 2-5.3 4.6-1.4 3.8-4 6.6-8.6 7.8-.9.2-.8 1.5.1 1.6 7.3.8 13.7-2.6 15.2-9.5.4-1.8.1-3.2-.7-4.2.7-.2 1.4-.8 1.6-1.9l-1.4-.3c-.1.6-.5 1-1.1 1.1-.4-.6-.5-1.4 0-2.2L17.5 3z"/></svg>`;
@@ -102,7 +105,7 @@ export function anatomy(cfg: ClientConfig) {
   <section class="anatomy" id="anatomy">
     <div class="anatomy__pin">
       <div class="wrap anatomy__head">
-        <p class="kicker">${esc(a.kicker)}</p>
+        ${kicker(a.kicker)}
         <h2 class="h2">${esc(a.title)}</h2>
         <p class="lede">${esc(a.sub)}</p>
       </div>
@@ -149,21 +152,21 @@ export function signatures(cfg: ClientConfig) {
             <figure class="evidence__shot${i === 0 ? ' is-first' : ''}" data-i="${i}">
               <span class="evidence__tape" aria-hidden="true"></span>
               ${it.photo ? `<img src="${it.photo}" alt="${esc(it.name)}">` : `<div class="evidence__ph">${esc(initials(it.name))}</div>`}
-              <figcaption>${esc(t.shotLabel)} ${String(i + 1).padStart(2, '0')} · ${esc(it.name)}</figcaption>
+              <figcaption>${t.shotLabel ? `${esc(t.shotLabel)} ${String(i + 1).padStart(2, '0')} · ` : ''}${esc(it.name)}</figcaption>
               ${it.photo ? `<button class="evidence__view" data-view="${it.id}">${esc(t.viewPhoto)}</button>` : ''}
             </figure>`,
             )
             .join('')}
         </div>
         <div class="family__col">
-          <p class="kicker">${esc(s.kicker)}</p>
+          ${kicker(s.kicker)}
           <h2 class="h2">${esc(s.title)}</h2>
           <div class="family__cards">
             ${items
               .map(
                 (it, i) => `
               <article class="dossier${i === 0 ? ' is-active' : ''}" data-i="${i}" data-id="${it.id}"${verify(it.verify)}>
-                <div class="dossier__top"><span>${esc(t.cardTop[0])} ${String(i + 1).padStart(2, '0')}</span><span>${esc(t.cardTop[1])}</span></div>
+                ${t.cardTop[0] || t.cardTop[1] ? `<div class="dossier__top"><span>${esc(t.cardTop[0])} ${String(i + 1).padStart(2, '0')}</span><span>${esc(t.cardTop[1])}</span></div>` : ''}
                 <h3 class="dossier__name">${esc(it.name)}</h3>
                 ${it.alias ? `<p class="dossier__alias">${aliasLine(cfg, it.alias)}</p>` : ''}
                 <p class="dossier__desc">${esc(it.desc ?? '')}</p>
@@ -206,7 +209,7 @@ export function showcase(cfg: ClientConfig) {
       <div class="showcase__labels" aria-hidden="true">${labels}</div>
 
       <div class="showcase__intro">
-        <p class="kicker">${esc(sc.kicker)}</p>
+        ${kicker(sc.kicker)}
         <h2 class="h2">${esc(sc.title)}</h2>
         ${sc.sub ? `<p class="lede">${esc(sc.sub)}</p>` : ''}
       </div>
@@ -296,7 +299,7 @@ export function menu(cfg: ClientConfig, builderHtml = '', dealsHtml = '') {
   <section class="menu" id="menu">
     <div class="wrap">
       <header class="sec-head" data-reveal>
-        <p class="kicker">${esc(m.kicker)}</p>
+        ${kicker(m.kicker)}
         <h2 class="h2">${esc(m.title)}</h2>
         <p class="lede">${esc(m.sub)}</p>
       </header>
@@ -394,7 +397,7 @@ export function reviews(cfg: ClientConfig) {
   return `
   <section class="reviews" id="reviews">
     <div class="wrap sec-head" data-reveal>
-      <p class="kicker">${esc(r.kicker)}</p>
+      ${kicker(r.kicker)}
       <h2 class="h2">${esc(r.title)}</h2>
     </div>
     ${rows}
@@ -410,7 +413,7 @@ export function visit(cfg: ClientConfig) {
   <section class="visit" id="visit">
     <div class="wrap">
       <header class="sec-head" data-reveal>
-        <p class="kicker">${esc(v.kicker)}</p>
+        ${kicker(v.kicker)}
         <h2 class="h2">${esc(v.title)}</h2>
       </header>
       <div class="visit__grid">
@@ -451,8 +454,8 @@ export function footer(cfg: ClientConfig) {
     <div class="wrap">
       <p class="footer__word">${esc(cfg.name)}</p>
       <p class="footer__tags">${cfg.hashtags.map(esc).join(' &nbsp; ')}</p>
-      <p class="footer__demo">${esc(cfg.demo.note)} Concept by <a href="${esc(cfg.demo.contact)}">${esc(cfg.demo.by)}</a>.</p>
+      ${cfg.demo ? `<p class="footer__demo">${esc(cfg.demo.note)} Concept by <a href="${esc(cfg.demo.contact)}">${esc(cfg.demo.by)}</a>.</p>` : ''}
     </div>
   </footer>
-  <a class="ribbon" href="${esc(cfg.demo.contact)}">Concept demo · by ${esc(cfg.demo.by)}</a>`;
+  ${cfg.demo ? `<a class="ribbon" href="${esc(cfg.demo.contact)}">Concept demo · by ${esc(cfg.demo.by)}</a>` : ''}`;
 }

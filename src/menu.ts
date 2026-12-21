@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import type { ClientConfig, MenuItem } from './types';
-import { allItems, esc, findItem, heat, money } from './sections/render';
+import { allItems, copy, esc, findItem, heat, money } from './sections/render';
 import { scrollToHash, reducedMotion } from './motion';
 
 /* ---------------- order tray ---------------- */
@@ -123,7 +123,7 @@ export function setupViewer(cfg: ClientConfig, add: (id: string, from?: Element)
     img.src = item.photo;
     img.alt = item.name;
     $('credit').textContent = item.photoCredit ?? '';
-    $('kicker').textContent = item.alias ? `a.k.a. “${item.alias}”` : 'Up close';
+    $('kicker').textContent = item.alias ? (copy(cfg).aka ? `${copy(cfg).aka} “${item.alias}”` : item.alias) : 'Up close';
     $('name').textContent = item.name;
     $('tags').innerHTML = (item.tags ?? []).map((t) => `<span>${esc(t)}</span>`).join('');
     $('desc').textContent = item.desc ?? '';

@@ -400,7 +400,7 @@ export function setupShopfront(cfg: ClientConfig, be: Backend, shop: ShopData): 
   function typeSwitch() {
     const t = store.orderTypes;
     const zoneOpts = store.zones
-      .map((z) => `<option value="${z.id}" ${z.id === cart.zoneId ? 'selected' : ''}>${esc(z.name)} · ${z.fee ? $m(z.fee) : 'free'} · ${z.etaMins + store.prepMins}–${z.etaMins + store.prepMins + 15} min</option>`)
+      .map((z) => `<option value="${z.id}" ${z.id === cart.zoneId ? 'selected' : ''}>${esc(z.name)} · ${z.fee ? $m(z.fee) : 'free'} · ${z.etaMins + store.prepMins} to ${z.etaMins + store.prepMins + 15} min</option>`)
       .join('');
     return `${
       t.delivery && t.pickup
@@ -436,7 +436,7 @@ export function setupShopfront(cfg: ClientConfig, be: Backend, shop: ShopData): 
           ${!l.error && itemGroups(shop.catalog, findCatalogItem(shop.catalog, l.itemId)!).length ? `<button class="link" data-edit="${esc(l.key)}">Edit</button>` : ''}
         </div>
         <span class="qty"><button data-lq="${esc(l.key)}" data-d="-1" aria-label="${l.qty === 1 ? 'Remove' : 'One less'} ${esc(l.name)}">${l.qty === 1 ? '🗑' : '−'}</button><b>${l.qty}</b><button data-lq="${esc(l.key)}" data-d="1" aria-label="One more ${esc(l.name)}" ${l.error ? 'disabled' : ''}>+</button></span>
-        <span class="cline__total">${l.error ? '—' : $m(l.total)}</span>
+        <span class="cline__total">${l.error ? '' : $m(l.total)}</span>
       </div>`,
       )
       .join('');
@@ -485,7 +485,7 @@ export function setupShopfront(cfg: ClientConfig, be: Backend, shop: ShopData): 
     ].join('');
     return `${head('Checkout', 'cart')}
       <form class="drawer__body" data-checkout novalidate>
-        <p class="summary">${cart.type === 'delivery' ? `Delivery to <b>${esc(zone?.name ?? '')}</b>` : 'Pickup'} · about ${eta}–${eta + 15} min <button type="button" class="link" data-step="cart">Change</button></p>
+        <p class="summary">${cart.type === 'delivery' ? `Delivery to <b>${esc(zone?.name ?? '')}</b>` : 'Pickup'} · about ${eta} to ${eta + 15} min <button type="button" class="link" data-step="cart">Change</button></p>
         ${errors.length ? `<div class="hint hint--warn" role="alert"><p>${errors.map(esc).join('<br>')}</p></div>` : ''}
         <fieldset class="fset"><legend>Your details</legend>
           ${f('name', 'Name', `<input name="name" autocomplete="name" maxlength="60" value="${esc(d.name)}" required>`)}
@@ -885,7 +885,7 @@ export function dealsMarkup(cfg: ClientConfig, shop: ShopData) {
   const s = storeState(shop.store);
   const eta = etaMins(shop.store, 'delivery', shop.store.zones[0]?.id);
   const chip = s.open
-    ? `<span class="openchip is-open"><i></i>Open now · ${shop.store.orderTypes.delivery ? `delivery in about ${eta}–${eta + 20} min` : 'pickup only'}</span>`
+    ? `<span class="openchip is-open"><i></i>Open now · ${shop.store.orderTypes.delivery ? `delivery in about ${eta} to ${eta + 20} min` : 'pickup only'}</span>`
     : `<span class="openchip"><i></i>Closed · ${esc(s.message)}</span>`;
   return `
     <div class="shopbar">${chip}${shop.content.announcement ? `<p class="announce">${esc(shop.content.announcement)}</p>` : ''}</div>

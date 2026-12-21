@@ -203,7 +203,8 @@ export interface ClientConfig {
     hours: { day: string; open: string; close: string }[];
     services: string[];
   };
-  demo: { by: string; contact: string; note: string };
+  /** pitch credit: a 'Concept demo' ribbon and a footer line. Leave out for a clean, client-ready site. */
+  demo?: { by: string; contact: string; note: string };
   /** rewords the template's fixed phrases (defaults suit the mafia-street demo) */
   copy?: Partial<SiteCopy>;
   /** online ordering + admin; without it the site keeps the simple call-to-order tray */

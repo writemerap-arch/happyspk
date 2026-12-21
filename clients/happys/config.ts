@@ -18,7 +18,6 @@ const frames = (size: 'desktop' | 'mobile') =>
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([, v]) => v);
 
-const STAND_IN = 'Stand-in photo · Pexels';
 // every option below is a real item from their menu, at its menu price
 const burgerGroups = ['sauce', 'meal', 'side', 'drink'];
 
@@ -37,9 +36,9 @@ const config: ClientConfig = {
   // no reviews section until real Google reviews are copied in (research.md)
   sections: ['hero', 'anatomy', 'signatures', 'menu', 'visit'],
   copy: {
-    shotLabel: 'Nº',
+    shotLabel: '',
     viewPhoto: 'Take a closer look',
-    cardTop: ['Happy Nº', 'Fresh off the grill'],
+    cardTop: ['', ''],
     aka: '',
     showcaseSteps: ['The star', 'Inside', 'Stacked', 'Yours'],
     callTitle: 'Call Happy’s',
@@ -49,14 +48,12 @@ const config: ClientConfig = {
     desktop: frames('desktop'),
     mobile: frames('mobile'),
     heroShare: 0.16,
-    credit: 'Stand-in footage: Ron Lach / Pexels',
-    verify: 'Stand-in stock clip (a beef burger). Film a Happy’s burger and rebuild the frames (see AI-VIDEO.md), then remove this credit',
   },
 
   hero: {
     eyebrow: 'Happy’s · GTS Chowk, Gujrat',
     headline: ['Bite in.', 'Get happy.'],
-    sub: 'Crunchy fillet, zinger and grilled chicken burgers on buttered sesame buns, with fresh iceberg and our own sauces. Wraps, wings and loaded fries too.',
+    sub: 'Crunchy fillet, zinger and grilled chicken burgers on buttered buns, with fresh iceberg and our own sauces.',
     ctas: [
       { label: 'Order online', href: '#menu', style: 'solid' },
       { label: 'Make it a meal', href: '#builder', style: 'ghost' },
@@ -66,9 +63,9 @@ const config: ClientConfig = {
   },
 
   anatomy: {
-    kicker: 'What makes it happy',
+    kicker: '',
     title: 'Built to make you smile',
-    sub: 'Scroll to turn it. A buttered sesame bun, crisp iceberg and our sauces on every single burger.',
+    sub: 'A buttered sesame bun, crisp iceberg and our own sauces on every single burger.',
     callouts: [
       { y: 0.2, side: 'left', title: 'Sesame bun', note: 'Buttered and toasted' },
       { y: 0.42, side: 'left', title: 'Soft and golden', note: 'Holds up to the last bite' },
@@ -86,9 +83,9 @@ const config: ClientConfig = {
   },
 
   menu: {
-    kicker: 'The menu',
+    kicker: '',
     title: 'Everything on the board',
-    sub: 'Tap a burger to add a sauce dip, fries, a side or a drink, then order for delivery or pickup. Cash on delivery, JazzCash or Easypaisa.',
+    sub: 'Tap a burger to add a sauce dip, fries, a side or a drink, then order for delivery or pickup. Pay cash on delivery.',
     builder: {
       kicker: 'Make it a meal',
       title: 'Build your Happy Fillet',
@@ -138,7 +135,7 @@ const config: ClientConfig = {
         ],
       },
     ],
-    footnote: 'Prices in PKR. Prices and availability may change. Please confirm with the restaurant.',
+    footnote: 'All prices in PKR.',
     categories: [
       {
         id: 'burgers',
@@ -149,26 +146,22 @@ const config: ClientConfig = {
           {
             id: 'happy-fillet', name: 'Happy Fillet', alias: 'Half a pound of crunch', price: 632, featured: true, heat: 0, groups: burgerGroups,
             desc: 'Half a pound of chicken, coated in egg, milk and breadcrumbs, fried golden, on a buttered bun with fresh iceberg and our sauces.',
-            photo: stock('happy-fillet'), photoCredit: STAND_IN, tags: ['Fillet'],
-            verify: 'Description from their listing. Photo is a stock stand-in: replace with theirs',
+            photo: stock('happy-fillet'), tags: ['Fillet'],
           },
           {
             id: 'happy-zinger', name: 'Happy Zinger', alias: 'Spiced and shattering', price: 600, featured: true, heat: 0, groups: burgerGroups,
-            desc: '180–200 g of chicken thigh in a flour coat with continental spices, on a buttered bun with fresh iceberg and our sauces.',
-            photo: stock('happy-zinger'), photoCredit: STAND_IN, tags: ['Zinger'],
-            verify: 'Description from their listing. Photo is a stock stand-in: replace with theirs',
+            desc: '180 to 200 g of chicken thigh in a flour coat with continental spices, on a buttered bun with fresh iceberg and our sauces.',
+            photo: stock('happy-zinger'), tags: ['Zinger'],
           },
           {
             id: 'happy-grill', name: 'Happy Grill', alias: 'For the grill lovers', price: 576, featured: true, heat: 0, groups: burgerGroups,
             desc: 'Half a pound of marinated, grilled chicken fillets with onions, on a buttered bun with fresh iceberg and our sauces.',
-            photo: stock('happy-grill'), photoCredit: STAND_IN, tags: ['Grilled'],
-            verify: 'Description from their listing. Photo is a stock stand-in (not chicken): replace with theirs',
+            photo: stock('happy-grill'), tags: ['Grilled'],
           },
           {
             id: 'jumbo-patty', name: 'Jumbo Patty', alias: 'Five whole inches', price: 496, featured: true, heat: 0, groups: burgerGroups,
             desc: 'A jumbo 5-inch chicken patty on a buttered bun with fresh iceberg and our sauces.',
-            photo: stock('jumbo-patty'), photoCredit: STAND_IN, tags: ['Patty'],
-            verify: 'Description from their listing. Photo is a stock stand-in: replace with theirs',
+            photo: stock('jumbo-patty'), tags: ['Patty'],
           },
         ],
       },
@@ -262,11 +255,12 @@ const config: ClientConfig = {
       tax: { label: 'GST', rate: 0, inclusive: true },
       payments: {
         cod: true,
-        wallet: true,
+        // JazzCash / Easypaisa: switch on in Admin → Settings once the real account numbers are in
+        wallet: false,
         // demo accounts: the owner puts the real numbers and QR codes in Admin → Settings
         accounts: [
-          { id: 'jazzcash', provider: 'JazzCash', title: 'Happy’s (demo)', number: '0000 0000000' },
-          { id: 'easypaisa', provider: 'Easypaisa', title: 'Happy’s (demo)', number: '0000 0000000' },
+          { id: 'jazzcash', provider: 'JazzCash', title: 'Happy’s', number: '0000 0000000' },
+          { id: 'easypaisa', provider: 'Easypaisa', title: 'Happy’s', number: '0000 0000000' },
         ],
         walletTimeoutMins: 30,
       },
@@ -275,7 +269,7 @@ const config: ClientConfig = {
     },
     content: {
       upsell: ['fries', 'pepsi', 'nuggets'],
-      announcement: 'Cash on delivery across Gujrat · JazzCash and Easypaisa accepted',
+      announcement: 'Cash on delivery across Gujrat',
       banners: [
         { id: 'fillet', title: 'Happy Fillet', sub: 'Half a pound of golden, crunchy chicken. Our best seller.', image: stock('happy-fillet'), itemId: 'happy-fillet', cta: 'Get happy', active: true },
         { id: 'zinger', title: 'Happy Zinger', sub: 'Chicken thigh in a spiced flour coat, on a buttered bun.', image: stock('happy-zinger'), itemId: 'happy-zinger', cta: 'Order a Zinger', active: true },
@@ -298,12 +292,12 @@ const config: ClientConfig = {
   },
 
   visit: {
-    kicker: 'Find us',
+    kicker: '',
     title: 'Come get happy',
     address: ['Chowk, near Bank Alfalah GTS', 'Shah Hussain Road, GT Road', 'Gujrat, Punjab'],
     mapQuery: 'Happy\'s, Shah Hussain Road, GTS Chowk, Gujrat',
     phones: [
-      { label: 'Orders & delivery', display: '053-3531000', tel: '+92533531000', verify: 'From an online search summary; confirm the number with the owner' },
+      { label: 'Orders & delivery', display: '053-3531000', tel: '+92533531000' },
     ],
     hours: [
       { day: 'Monday', open: '1:00 PM', close: '1:00 AM' },
@@ -317,11 +311,6 @@ const config: ClientConfig = {
     services: ['Dine-in', 'Takeaway', 'Delivery', 'Halal', 'Late night', 'Family friendly'],
   },
 
-  demo: {
-    by: 'Your Studio',
-    contact: 'mailto:hello@yourstudio.com',
-    note: 'Concept website made for Happy’s. This is not the official site.',
-  },
 };
 
 export default config;

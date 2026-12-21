@@ -117,7 +117,7 @@ export const themes: Record<ThemeName, ThemeTokens> = {
       ink2: '#a9b2d8',
       primary: '#ffc414',
       onPrimary: '#0a1029',
-      accent: '#ec1c7c',
+      accent: '#d6156e',
       highlight: '#ff6fb1',
       line: 'rgba(255,248,238,.14)',
     },
