@@ -34,6 +34,6 @@ Delicious Burger Deal 1,999, was 2,330 (May 2026). Not on the site: Ramadan deal
 
 ## Still to get from the owner
 
-1. Photos of the Grill, Patty, Tortilla Wrap and Grill Wrap, and the logo file. Every food photo on the site is cut from Happy's own Instagram posts (`assets/photos/`); these four items have no photo in any post, so they show the Happy's mark until the owner sends one.
+1. Their own photos of the Patty and Grill Wrap (the site uses close free Pexels photos for these two, see `assets/photos/CREDITS.md`), and the logo file.
 2. Delivery areas, fees and minimum order (`shop.store.zones` are placeholders), JazzCash / Easypaisa numbers (wallets are off), WhatsApp number, rider names.
 3. Real customer reviews (the reviews section is off).

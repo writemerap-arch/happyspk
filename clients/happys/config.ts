@@ -123,10 +123,10 @@ const config: ClientConfig = {
         items: [
           { id: 'fillet', name: 'Fillet', price: 620, featured: true, groups: burgerGroups, photo: photo('fillet') },
           { id: 'zinger', name: 'Zinger', price: 600, featured: true, groups: burgerGroups, photo: photo('zinger') },
-          { id: 'grill', name: 'Grill', price: 580, featured: true, groups: burgerGroups },
-          { id: 'patty', name: 'Patty', price: 470, featured: true, groups: burgerGroups },
-          { id: 'tortilla-wrap', name: 'Tortilla Wrap', price: 660, groups: burgerGroups },
-          { id: 'grill-wrap', name: 'Grill Wrap', price: 640, groups: burgerGroups },
+          { id: 'grill', name: 'Grill', price: 580, featured: true, groups: burgerGroups, photo: photo('grill') },
+          { id: 'patty', name: 'Patty', price: 470, featured: true, groups: burgerGroups, photo: photo('patty') },
+          { id: 'tortilla-wrap', name: 'Tortilla Wrap', price: 660, groups: burgerGroups, photo: photo('tortilla-wrap') },
+          { id: 'grill-wrap', name: 'Grill Wrap', price: 640, groups: burgerGroups, photo: photo('grill-wrap') },
         ],
       },
       // from their Instagram posts (not on the menu board)
