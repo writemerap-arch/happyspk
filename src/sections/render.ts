@@ -250,7 +250,7 @@ const inCart = (it: MenuItem) => `<span class="incart" data-incart="${it.id}" hi
 function card(cfg: ClientConfig, it: MenuItem, n: number) {
   const media = it.photo
     ? `<img src="${it.photo}" alt="${esc(it.name)}" loading="lazy">`
-    : `<div class="card__ph">${esc(initials(it.name))}</div>`;
+    : `<div class="card__ph">${cfg.mascot ? `<span class="card__mark" aria-hidden="true">${cfg.mascot}</span>` : esc(initials(it.name))}</div>`;
   return `
   <article class="card${it.featured ? ' card--featured' : ''}${it.soldOut ? ' is-soldout' : ''}" data-id="${it.id}"${verify(it.verify)}>
     <div class="card__media">

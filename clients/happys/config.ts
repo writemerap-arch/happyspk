@@ -8,16 +8,9 @@ import mascot from './assets/mascot.svg?raw';
  * Open the site with ?review to highlight every field marked `verify`.
  */
 
-// Free Pexels photos (assets/stock/CREDITS.md) until the restaurant supplies their own
-const stocks = import.meta.glob('./assets/stock/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const stock = (name: string) => stocks[`./assets/stock/${name}.webp`];
-// Scroll video frames, made with: npm run frames -- happys <video.mp4>
-const frames = (size: 'desktop' | 'mobile') =>
-  Object.entries(import.meta.glob('./assets/sequence/*/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>)
-    .filter(([k]) => k.includes(`/${size}/`))
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, v]) => v);
-
+// Happy's own food photos, cut from their Instagram posts (@happyspakistan)
+const photos = import.meta.glob('./assets/photos/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const photo = (name: string) => photos[`./assets/photos/${name}.webp`];
 // Everything on this site is from Happy's own menu board (Instagram "MENU" highlight) and their posts.
 const burgerGroups = ['sauce', 'better', 'meal'];
 
@@ -34,7 +27,7 @@ const config: ClientConfig = {
   currency: 'Rs',
   hashtags: ['Making you happy', '@HappysPakistan'],
   // no reviews section until real reviews are copied in (research.md)
-  sections: ['hero', 'anatomy', 'signatures', 'menu', 'visit'],
+  sections: ['hero', 'signatures', 'menu', 'visit'],
   copy: {
     shotLabel: '',
     viewPhoto: 'Take a closer look',
@@ -44,12 +37,6 @@ const config: ClientConfig = {
     callTitle: 'Order via phone',
     ticketFoot: 'Making you happy :)',
   },
-  sequence: {
-    desktop: frames('desktop'),
-    mobile: frames('mobile'),
-    heroShare: 0.16,
-  },
-
   hero: {
     eyebrow: 'GTS Chowk · Gujrat',
     headline: ['Making you happy', 'Burgers & wraps.'],
@@ -76,10 +63,10 @@ const config: ClientConfig = {
   },
 
   signatures: {
-    kicker: 'Choose your burger',
-    navLabel: 'Burgers',
-    title: 'The Happy four.',
-    ids: ['fillet', 'zinger', 'grill', 'patty'],
+    kicker: '',
+    navLabel: 'Favourites',
+    title: 'Happy favourites.',
+    ids: ['fillet', 'zinger', 'chicken-strips', 'burger-deal'],
   },
 
   menu: {
@@ -134,12 +121,12 @@ const config: ClientConfig = {
         name: 'Choose your burger.',
         layout: 'cards',
         items: [
-          { id: 'fillet', name: 'Fillet', price: 620, featured: true, groups: burgerGroups, photo: stock('happy-fillet') },
-          { id: 'zinger', name: 'Zinger', price: 600, featured: true, groups: burgerGroups, photo: stock('happy-zinger') },
-          { id: 'grill', name: 'Grill', price: 580, featured: true, groups: burgerGroups, photo: stock('happy-grill') },
-          { id: 'patty', name: 'Patty', price: 470, featured: true, groups: burgerGroups, photo: stock('jumbo-patty') },
-          { id: 'tortilla-wrap', name: 'Tortilla Wrap', price: 660, groups: burgerGroups, photo: stock('tortilla-wrap') },
-          { id: 'grill-wrap', name: 'Grill Wrap', price: 640, groups: burgerGroups, photo: stock('grill-wrap') },
+          { id: 'fillet', name: 'Fillet', price: 620, featured: true, groups: burgerGroups, photo: photo('fillet') },
+          { id: 'zinger', name: 'Zinger', price: 600, featured: true, groups: burgerGroups, photo: photo('zinger') },
+          { id: 'grill', name: 'Grill', price: 580, featured: true, groups: burgerGroups },
+          { id: 'patty', name: 'Patty', price: 470, featured: true, groups: burgerGroups },
+          { id: 'tortilla-wrap', name: 'Tortilla Wrap', price: 660, groups: burgerGroups },
+          { id: 'grill-wrap', name: 'Grill Wrap', price: 640, groups: burgerGroups },
         ],
       },
       // from their Instagram posts (not on the menu board)
@@ -148,8 +135,8 @@ const config: ClientConfig = {
         name: 'New & deals.',
         layout: 'list',
         items: [
-          { id: 'burger-deal', name: 'Delicious Burger Deal', desc: '1 Fillet Burger, 1 Zinger Burger, 1 Loaded Fries, 1.5 L Cold Drink', price: 1999, was: 2330, tags: ['Deal'] },
-          { id: 'chicken-strips', name: 'Chicken Strips', desc: 'Crispy on the outside, tender on the inside', price: 599, groups: ['sauce'], photo: stock('chicken-strips'), tags: ['New'] },
+          { id: 'burger-deal', name: 'Delicious Burger Deal', desc: '1 Fillet Burger, 1 Zinger Burger, 1 Loaded Fries, 1.5 L Cold Drink', price: 1999, was: 2330, photo: photo('burger-deal'), tags: ['Deal'] },
+          { id: 'chicken-strips', name: 'Chicken Strips', desc: 'Crispy on the outside, tender on the inside', price: 599, groups: ['sauce'], photo: photo('strips'), tags: ['New'] },
         ],
       },
       {
@@ -181,8 +168,8 @@ const config: ClientConfig = {
         layout: 'list',
         items: [
           { id: 'fries', name: 'Fries', price: 220 },
-          { id: 'loaded-fries', name: 'Loaded Fries', price: 650 },
-          { id: 'wings', name: 'Wings + Dip', price: 499 },
+          { id: 'loaded-fries', name: 'Loaded Fries', price: 650, photo: photo('loaded-fries') },
+          { id: 'wings', name: 'Wings + Dip', price: 499, photo: photo('wings') },
           { id: 'nuggets', name: 'Nuggets + Dip', price: 350 },
           { id: 'water', name: 'Water', desc: '300 ml', price: 60 },
           { id: 'drink', name: 'Add a Drink', desc: '500 ml', price: 110 },
@@ -242,9 +229,9 @@ const config: ClientConfig = {
       upsell: ['fries-drinks', 'loaded-fries', 'nuggets'],
       announcement: 'Delivering door to door · Cash on delivery',
       banners: [
-        { id: 'burger-deal', title: 'Delicious Burger Deal', sub: '1 Fillet, 1 Zinger, 1 Loaded Fries and a 1.5 L cold drink. Rs 1,999 instead of Rs 2,330.', image: stock('happy-zinger'), itemId: 'burger-deal', cta: 'Get the deal', active: true },
-        { id: 'strips', title: 'Introducing Chicken Strips', sub: 'Crispy on the outside, tender on the inside. Rs 599.', image: stock('chicken-strips'), itemId: 'chicken-strips', cta: 'Try the strips', active: true },
-        { id: 'meal', title: 'Make it a meal', sub: 'Add fries & drinks to any burger for Rs 290.', image: stock('jumbo-patty'), itemId: 'fries-drinks', cta: 'Add fries & drinks', active: true },
+        { id: 'burger-deal', title: 'Delicious Burger Deal', sub: '1 Fillet, 1 Zinger, 1 Loaded Fries and a 1.5 L cold drink. Rs 1,999 instead of Rs 2,330.', image: photo('burger-deal'), itemId: 'burger-deal', cta: 'Get the deal', active: true },
+        { id: 'strips', title: 'Introducing Chicken Strips', sub: 'Crispy on the outside, tender on the inside. Rs 599.', image: photo('strips'), itemId: 'chicken-strips', cta: 'Try the strips', active: true },
+        { id: 'meal', title: 'Make it a meal', sub: 'Add fries & drinks to any burger for Rs 290.', image: photo('fillet-pair'), itemId: 'fries-drinks', cta: 'Add fries & drinks', active: true },
       ],
     },
     private: {
