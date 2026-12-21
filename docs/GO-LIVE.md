@@ -74,7 +74,7 @@ Before real customers see it, confirm with the owner and fix in the config (or l
 - **Wallet accounts:** the JazzCash/Easypaisa numbers are `0000 0000000`. Put the real account title and number, and upload the QR from the wallet app. If the owner only wants cash, turn wallet off
 - **WhatsApp number:** empty in the demo
 - **Opening hours:** turn on "Only take orders during opening hours" and fill the table
-- **Promo codes:** `DON10` is a demo code
+- **Promo codes:** `HAPPY10` is a demo code
 - **Riders:** "Rider 1/2" are placeholders
 
 ## 6. Publish

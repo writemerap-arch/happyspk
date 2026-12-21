@@ -131,7 +131,7 @@ describe.skipIf(!DB)('SQL backend (supabase/schema.sql)', () => {
   it('coupon use is counted', () => {
     sql('truncate orders');
     setData('priv', priv);
-    const req = { type: 'pickup', customer: { name: 'A', phone: '03001234567' }, lines: [{ key: 'k', itemId: 'godfather', qty: 2, opts: {} }], payment: 'cod', coupon: 'flat' };
+    const req = { type: 'pickup', customer: { name: 'A', phone: '03001234567' }, lines: [{ key: 'k', itemId: 'fillet', qty: 2, opts: {} }], payment: 'cod', coupon: 'flat' };
     expect(JSON.parse(sql(`select place_order(${j(req)})`)).order.pricing).toMatchObject({ discount: 100, coupon: 'FLAT' });
     expect(sql(`select c->>'used' from shop_data, jsonb_array_elements(value->'coupons') c where key = 'priv' and c->>'code' = 'FLAT'`)).toBe('1');
   });

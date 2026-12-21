@@ -500,7 +500,7 @@ export function setupShopfront(cfg: ClientConfig, be: Backend, shop: ShopData): 
         </fieldset>
         <fieldset class="fset"><legend>How will you pay?</legend><div class="paycards">${pay}</div></fieldset>
         <fieldset class="fset"><legend>Promo code</legend>
-          <div class="promo"><input name="coupon" maxlength="24" placeholder="e.g. DON10" value="${esc(cart.coupon?.code ?? '')}" autocapitalize="characters"><button type="button" class="btn btn--ghost btn--sm" data-apply>Apply</button></div>
+          <div class="promo"><input name="coupon" maxlength="24" placeholder="e.g. HAPPY10" value="${esc(cart.coupon?.code ?? '')}" autocapitalize="characters"><button type="button" class="btn btn--ghost btn--sm" data-apply>Apply</button></div>
           ${couponMsg ? `<p class="promo__msg${q.coupon?.error ? ' is-err' : ''}">${esc(couponMsg)}</p>` : ''}
         </fieldset>
         ${bill(q, true)}

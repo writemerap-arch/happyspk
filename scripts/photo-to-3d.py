@@ -57,7 +57,7 @@ def estimate_depth(sess, img, long_side=1008):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('photo'); ap.add_argument('out', help='output path prefix, e.g. clients/x/assets/3d/godfather')
+    ap.add_argument('photo'); ap.add_argument('out', help='output path prefix, e.g. clients/x/assets/3d/item')
     ap.add_argument('--cuts', help='JSON file with layer cuts (see above)')
     ap.add_argument('--color-width', type=int, default=1400)
     ap.add_argument('--depth-width', type=int, default=512)

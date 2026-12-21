@@ -9,8 +9,7 @@ The shared template turns it into a scroll-animated site with the client's colou
 ```
 clients/
   _template/          ← copied by `npm run new-client`
-  happys/             ← Happy's, Gujrat (default; theme happy-pop)
-  don-of-burgers/     ← first demo (Gujrat)
+  happys/             ← Happy's, Gujrat (theme happy-pop)
     config.ts         ← everything client-specific lives here
     research.md       ← sources + what to confirm with the owner
     assets/logo.svg, mascot.svg, photos/*.jpg
@@ -54,7 +53,7 @@ npm install
 npm run dev
 ```
 
-Runs the default client (Happy's) at http://localhost:5173. Use `CLIENT=don-of-burgers npm run dev` for the first demo. Add `?review` to the URL to outline every guessed field.
+Runs Happy's at http://localhost:5173. Add `?review` to the URL to outline every guessed field.
 
 ```bash
 CLIENT=some-client npm run dev
@@ -110,7 +109,7 @@ A tall section that plays a short film as visitors scroll: the item turns in, co
    `python3 scripts/photo-to-3d.py photo.jpg clients/<slug>/assets/3d/item`
    It cuts the item out, estimates its depth and writes `item-color.webp`, `item-depth.png`, `item.json` and `item-grid.jpg`. It runs on the CPU in under a minute; the models download on first run (about 1 GB in all). Everything it uses is free for commercial work: BiRefNet and rembg are MIT, Depth Anything V2 Small is Apache-2.0.
 3. **Mark the layers.** Open `item-grid.jpg` and note, for each line between two layers (top first), a few points from left to right in its 0..1 grid. Put them in `cuts` in `item.json`, for example `[[[0, 0.42], [0.5, 0.33], [1, 0.31]], [[0, 0.64], [1, 0.54]]]`, or save them to a file and re-run with `--cuts cuts.json`. Four or five layers read best. `item-grid.jpg` is only for you; it's not committed.
-4. **Add it to the config:** import `item.json`, `item-color.webp` and `item-depth.png` (see `clients/don-of-burgers/config.ts`), then fill `showcase: { item, relief: { color, depth, meta }, layers, kicker, title, sub?, credit? }` with one `{ title, note }` per layer, top first, and add `'showcase'` to `sections`. The item's menu card gets a "3D" button that jumps to the section.
+4. **Add it to the config:** import `item.json`, `item-color.webp` and `item-depth.png` (as JSON and `?url` imports in the client's `config.ts`), then fill `showcase: { item, relief: { color, depth, meta }, layers, kicker, title, sub?, credit? }` with one `{ title, note }` per layer, top first, and add `'showcase'` to `sections`. The item's menu card gets a "3D" button that jumps to the section.
 
 If the photo isn't the restaurant's own, check its licence allows commercial use, fill `credit`, and list it in `assets/3d/CREDITS.md`.
 

@@ -1,7 +1,7 @@
 # Making a client's scroll video
 
-The hero and the "Every Don has a code" turntable are driven by a short video, cut into frames that play forward and backward as you scroll.
-Don of Burgers currently uses a **stand-in stock clip** (Ron Lach on Pexels). It's credited on the page and flagged in `?review` mode.
+The hero and the "Built to make you smile" turntable are driven by a short video, cut into frames that play forward and backward as you scroll.
+Happy's currently uses a **stock clip** (Ron Lach on Pexels) until they have a clip of their own burger.
 Replace it with the client's own burger before the demo goes in front of them.
 
 You need **one 5–15 second vertical clip of their signature burger, turning slowly on a dark background.** There are two ways to get it.
@@ -65,7 +65,7 @@ A 180° orbit is fine. You don't need a full 360°: the page plays the clip once
 ## Turn the clip into frames
 
 ```bash
-npm run frames -- don-of-burgers ~/Downloads/godfather-orbit.mp4
+npm run frames -- happys ~/Downloads/zinger-orbit.mp4
 ```
 
 Useful flags:

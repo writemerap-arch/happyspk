@@ -1,6 +1,6 @@
 # Online ordering, order management (OMS) and content management (CMS)
 
-This plan is for Don of Burgers, the first client. Everything in it is config-driven, so every
+This plan is for Happy's (Gujrat). Everything in it is config-driven, so every
 restaurant demo built on this engine gets the same ordering and admin.
 
 ---

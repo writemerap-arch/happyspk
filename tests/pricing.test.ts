@@ -57,7 +57,7 @@ describe('placing orders', () => {
     expect(r.ok).toBe(false);
   });
   it('delivery needs area and address', () => {
-    const r = buildOrder({ catalog, store, priv }, { type: 'delivery', customer: { name: 'A', phone: '03001234567' }, lines: [{ key: 'k', itemId: 'godfather', qty: 1, opts: {} }], payment: 'cod' }, { now: NOW, no: 1, id: 'i', token: 't' });
+    const r = buildOrder({ catalog, store, priv }, { type: 'delivery', customer: { name: 'A', phone: '03001234567' }, lines: [{ key: 'k', itemId: 'fillet', qty: 1, opts: {} }], payment: 'cod' }, { now: NOW, no: 1, id: 'i', token: 't' });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.errors).toEqual(expect.arrayContaining(['Choose your area', 'Add your delivery address']));
   });
@@ -76,7 +76,7 @@ describe('order lifecycle', () => {
   const fresh = (payment: 'cod' | 'wallet', type: 'delivery' | 'pickup' = 'delivery'): Order => {
     const r = buildOrder(
       { catalog, store, priv },
-      { type, customer: { name: 'A', phone: '03001234567', zoneId: 'near', address: 'House 1, Street 2' }, lines: [{ key: 'k', itemId: 'godfather', qty: 1, opts: {} }], payment },
+      { type, customer: { name: 'A', phone: '03001234567', zoneId: 'near', address: 'House 1, Street 2' }, lines: [{ key: 'k', itemId: 'fillet', qty: 1, opts: {} }], payment },
       { now: NOW, no: 1, id: 'i', token: 't' },
     );
     if (!r.ok) throw new Error(r.errors.join());
