@@ -27,7 +27,7 @@ const config: ClientConfig = {
   theme: 'happy-pop',
   meta: {
     title: 'Happy’s · Burgers & Wraps · GTS Chowk, Gujrat',
-    description: 'The sauciest, tastiest burgers and wraps in town. Fillet, Zinger, Grill and Jumbo Patty burgers, Tortilla and Grill wraps. Near Bank Alfalah, GTS Chowk, Shah Hussain Road, Gujrat.',
+    description: 'The sauciest, tastiest burgers and wraps in town. Fillet, Zinger, Grill and Patty burgers, Tortilla and Grill wraps. Near Bank Alfalah, GTS Chowk, Shah Hussain Road, Gujrat.',
   },
   logo: { svg: logo, alt: 'Happy’s' },
   mascot,
@@ -58,7 +58,7 @@ const config: ClientConfig = {
       { label: 'Order online', href: '#menu', style: 'solid' },
       { label: 'Make it better', href: '#builder', style: 'ghost' },
     ],
-    burger: 'happy-fillet',
+    burger: 'fillet',
     marquee: ['Choose your burger.', 'Choose a sauce.', 'Make it better.', 'Make it a meal.', 'Delivering door to door', 'Order via phone 053 353 1000'],
   },
 
@@ -70,7 +70,7 @@ const config: ClientConfig = {
       { y: 0.2, side: 'left', title: 'Sesame bun', note: 'Soft and toasted' },
       { y: 0.42, side: 'left', title: 'Golden all over', note: 'Holds up to the last bite' },
       { y: 0.6, side: 'left', title: 'Extra cheese', note: 'Make it better for Rs 50' },
-      { y: 0.73, side: 'left', title: 'The chicken', note: 'Fillet, Zinger, Grill or Jumbo Patty' },
+      { y: 0.73, side: 'left', title: 'The chicken', note: 'Fillet, Zinger, Grill or Patty' },
       { y: 0.86, side: 'left', title: 'Our sauces', note: 'Atomic, Chipotle, Garlic, Carolina' },
     ],
   },
@@ -79,7 +79,7 @@ const config: ClientConfig = {
     kicker: 'Choose your burger',
     navLabel: 'Burgers',
     title: 'The Happy four.',
-    ids: ['happy-fillet', 'happy-zinger', 'happy-grill', 'jumbo-patty'],
+    ids: ['fillet', 'zinger', 'grill', 'patty'],
   },
 
   menu: {
@@ -89,8 +89,8 @@ const config: ClientConfig = {
     builder: {
       kicker: '',
       title: 'Make it better.',
-      sub: 'Start with a Happy Fillet, then choose a sauce, make it better and make it a meal, just like our menu board.',
-      item: 'happy-fillet',
+      sub: 'Start with a Fillet, then choose a sauce, make it better and make it a meal, just like our menu board.',
+      item: 'fillet',
     },
     // The option rows of their menu board, at board prices
     groups: [
@@ -107,96 +107,39 @@ const config: ClientConfig = {
         id: 'better', name: 'Make it better', min: 0, max: 5,
         options: [
           { id: 'corn', name: 'Corn', price: 50 },
-          { id: 'jalapeno', name: 'Jalapeño', price: 50 },
-          { id: 'pickled-cucumber', name: 'Pickled cucumber', price: 50 },
-          { id: 'extra-cheese', name: 'Extra cheese', price: 50 },
-          { id: 'black-olives', name: 'Black olives', price: 50 },
+          { id: 'jalapeno', name: 'Jalapeno', price: 50 },
+          { id: 'pickled-cucumber', name: 'Pickled Cucumber', price: 50 },
+          { id: 'extra-cheese', name: 'Extra Cheese', price: 50 },
+          { id: 'black-olives', name: 'Black Olives', price: 50 },
         ],
       },
       {
-        id: 'meal', name: 'Make it a meal', min: 0, max: 6,
+        id: 'meal', name: 'Make it a meal', min: 0, max: 7,
         options: [
-          { id: 'fries-drink', name: 'Add fries & drink', price: 290 },
           { id: 'fries', name: 'Fries', price: 220 },
-          { id: 'loaded-fries', name: 'Loaded fries', price: 650 },
-          { id: 'wings', name: 'Wings + dip', price: 499 },
-          { id: 'nuggets', name: 'Nuggets + dip', price: 350 },
-          { id: 'drink', name: 'Add a drink (500 ml)', price: 110, max: 4 },
+          { id: 'loaded-fries', name: 'Loaded Fries', price: 650 },
+          { id: 'wings', name: 'Wings + Dip', price: 499 },
+          { id: 'nuggets', name: 'Nuggets + Dip', price: 350 },
           { id: 'water', name: 'Water (300 ml)', price: 60, max: 4 },
-        ],
-      },
-      {
-        id: 'drink', name: 'Add a drink', min: 0, max: 4,
-        options: [
-          { id: 'drink', name: 'Add a drink (500 ml)', price: 110, max: 4 },
-          { id: 'water', name: 'Water (300 ml)', price: 60, max: 4 },
+          { id: 'drink', name: 'Add a Drink (500 ml)', price: 110, max: 4 },
+          { id: 'fries-drinks', name: 'Add Fries & Drinks', price: 290 },
         ],
       },
     ],
     footnote: 'All prices in rupees.',
+    // Exactly their Instagram "MENU" board: same sections, names and prices, nothing added
     categories: [
       {
         id: 'burgers',
         name: 'Choose your burger.',
         layout: 'cards',
         items: [
-          {
-            id: 'happy-fillet', name: 'Happy Fillet', alias: 'Half a pound of crunch', price: 620, featured: true, groups: burgerGroups,
-            desc: 'A big crispy chicken fillet, coated in breadcrumbs and fried golden, on a soft bun with fresh iceberg and our sauces.',
-            photo: stock('happy-fillet'), tags: ['Fillet'],
-          },
-          {
-            id: 'happy-zinger', name: 'Happy Zinger', alias: 'Spicy and crispy', price: 600, featured: true, groups: burgerGroups,
-            desc: 'Chicken thigh in a spiced crispy coat, on a soft bun with fresh iceberg and our sauces.',
-            photo: stock('happy-zinger'), tags: ['Zinger'],
-          },
-          {
-            id: 'happy-grill', name: 'Happy Grill', alias: 'For the grill lovers', price: 580, featured: true, groups: burgerGroups,
-            desc: 'Marinated, grilled chicken fillets with onions, on a soft bun with fresh iceberg and our sauces.',
-            photo: stock('happy-grill'), tags: ['Grill'],
-          },
-          {
-            id: 'jumbo-patty', name: 'Jumbo Patty', alias: 'The big one', price: 470, featured: true, groups: burgerGroups,
-            desc: 'A jumbo crispy chicken patty on a soft bun with fresh iceberg and our sauces.',
-            photo: stock('jumbo-patty'), tags: ['Patty'],
-          },
-        ],
-      },
-      {
-        id: 'wraps',
-        name: 'Wraps.',
-        layout: 'cards',
-        items: [
-          {
-            id: 'tortilla-wrap', name: 'Tortilla Wrap', alias: 'Crispy, wrapped', price: 660, groups: burgerGroups,
-            desc: 'Fried chicken strips with French fries, fresh iceberg and our sauces, wrapped up tight.',
-            photo: stock('tortilla-wrap'), tags: ['Wrap'],
-          },
-          {
-            id: 'grill-wrap', name: 'Grill Wrap', alias: 'The juiciest wrap', price: 640, groups: burgerGroups,
-            desc: 'Grilled chicken with French fries, fresh iceberg and our sauces, wrapped up tight.',
-            photo: stock('grill-wrap'), tags: ['Wrap'],
-          },
-        ],
-      },
-      {
-        id: 'deals',
-        name: 'Deals.',
-        layout: 'list',
-        items: [
-          { id: 'burger-deal', name: 'Delicious Burger Deal', desc: '1 Fillet Burger, 1 Zinger Burger, 1 Loaded Fries and a 1.5 L cold drink', price: 1999, was: 2330, tags: ['Deal'] },
-        ],
-      },
-      {
-        id: 'sides',
-        name: 'Make it a meal.',
-        layout: 'list',
-        items: [
-          { id: 'fries', name: 'Fries', price: 220, groups: ['sauce', 'drink'] },
-          { id: 'loaded-fries', name: 'Loaded Fries', price: 650, groups: ['sauce', 'drink'] },
-          { id: 'wings', name: 'Wings + Dip', price: 499, groups: ['sauce', 'drink'] },
-          { id: 'nuggets', name: 'Nuggets + Dip', price: 350, groups: ['sauce', 'drink'] },
-          { id: 'chicken-strips', name: 'Chicken Strips', desc: 'Crispy on the outside, tender on the inside', price: 599, groups: ['sauce', 'drink'], photo: stock('chicken-strips'), tags: ['New'] },
+          { id: 'fillet', name: 'Fillet', price: 620, featured: true, groups: burgerGroups, photo: stock('happy-fillet') },
+          { id: 'zinger', name: 'Zinger', price: 600, featured: true, groups: burgerGroups, photo: stock('happy-zinger') },
+          { id: 'grill', name: 'Grill', price: 580, featured: true, groups: burgerGroups, photo: stock('happy-grill') },
+          { id: 'patty', name: 'Patty', price: 470, featured: true, groups: burgerGroups, photo: stock('jumbo-patty') },
+          { id: 'tortilla-wrap', name: 'Tortilla Wrap', price: 660, groups: burgerGroups, photo: stock('tortilla-wrap') },
+          { id: 'grill-wrap', name: 'Grill Wrap', price: 640, groups: burgerGroups, photo: stock('grill-wrap') },
         ],
       },
       {
@@ -204,20 +147,36 @@ const config: ClientConfig = {
         name: 'Choose a sauce.',
         layout: 'list',
         items: [
-          { id: 'atomic-sauce', name: 'Atomic', price: 50 },
-          { id: 'chipotle-sauce', name: 'Chipotle', price: 50 },
-          { id: 'garlic-sauce', name: 'Garlic', price: 50 },
-          { id: 'carolina-sauce', name: 'Carolina', price: 50 },
+          { id: 'atomic', name: 'Atomic', price: 50 },
+          { id: 'chipotle', name: 'Chipotle', price: 50 },
+          { id: 'garlic', name: 'Garlic', price: 50 },
+          { id: 'carolina', name: 'Carolina', price: 50 },
         ],
       },
       {
-        id: 'drinks',
-        name: 'Drinks.',
+        id: 'better',
+        name: 'Make it better.',
         layout: 'list',
         items: [
-          { id: 'fries-drink', name: 'Fries & Drink', desc: 'Our best add-on', price: 290, tags: ['Best'] },
-          { id: 'soft-drink', name: 'Cold Drink', desc: '500 ml · Pepsi, 7up or Mountain Dew', price: 110 },
+          { id: 'corn', name: 'Corn', price: 50 },
+          { id: 'jalapeno', name: 'Jalapeno', price: 50 },
+          { id: 'pickled-cucumber', name: 'Pickled Cucumber', price: 50 },
+          { id: 'extra-cheese', name: 'Extra Cheese', price: 50 },
+          { id: 'black-olives', name: 'Black Olives', price: 50 },
+        ],
+      },
+      {
+        id: 'meal',
+        name: 'Make it a meal.',
+        layout: 'list',
+        items: [
+          { id: 'fries', name: 'Fries', price: 220 },
+          { id: 'loaded-fries', name: 'Loaded Fries', price: 650 },
+          { id: 'wings', name: 'Wings + Dip', price: 499 },
+          { id: 'nuggets', name: 'Nuggets + Dip', price: 350 },
           { id: 'water', name: 'Water', desc: '300 ml', price: 60 },
+          { id: 'drink', name: 'Add a Drink', desc: '500 ml', price: 110 },
+          { id: 'fries-drinks', name: 'Add Fries & Drinks', price: 290, tags: ['Best'] },
         ],
       },
     ],
@@ -270,12 +229,12 @@ const config: ClientConfig = {
       whatsapp: '',
     },
     content: {
-      upsell: ['fries-drink', 'loaded-fries', 'nuggets'],
+      upsell: ['fries-drinks', 'loaded-fries', 'nuggets'],
       announcement: 'Delivering door to door · Cash on delivery',
       banners: [
-        { id: 'burger-deal', title: 'Delicious Burger Deal', sub: '1 Fillet, 1 Zinger, 1 Loaded Fries and a 1.5 L cold drink. Rs 1,999 instead of Rs 2,330.', image: stock('happy-zinger'), itemId: 'burger-deal', cta: 'Get the deal', active: true },
-        { id: 'strips', title: 'Introducing Chicken Strips', sub: 'Crispy on the outside, tender on the inside. Rs 599.', image: stock('chicken-strips'), itemId: 'chicken-strips', cta: 'Try the strips', active: true },
-        { id: 'meal', title: 'Make it a meal', sub: 'Add fries & drink to any burger for Rs 290.', image: stock('jumbo-patty'), itemId: 'fries-drink', cta: 'Add fries & drink', active: true },
+        { id: 'fillet', title: 'Fillet', sub: 'Choose your burger, choose a sauce, make it better.', image: stock('happy-fillet'), itemId: 'fillet', cta: 'Order a Fillet', active: true },
+        { id: 'wraps', title: 'Tortilla Wrap', sub: 'Or the Grill Wrap. Same sauces, same extras.', image: stock('tortilla-wrap'), itemId: 'tortilla-wrap', cta: 'Order a wrap', active: true },
+        { id: 'meal', title: 'Make it a meal', sub: 'Add fries & drinks to any burger for Rs 290.', image: stock('jumbo-patty'), itemId: 'fries-drinks', cta: 'Add fries & drinks', active: true },
       ],
     },
     private: {

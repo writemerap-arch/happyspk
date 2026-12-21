@@ -11,6 +11,5 @@ supplies photos of their own food. They are not Happy's food.
 | jumbo-patty.webp | https://www.pexels.com/photo/close-up-shot-of-a-mouth-watering-chicken-burger-5474836/ |
 | tortilla-wrap.webp | https://www.pexels.com/photo/fries-and-vegetables-in-tortilla-16014305/ |
 | grill-wrap.webp | https://www.pexels.com/photo/white-ceramic-round-plate-with-chicken-wrap-sandwich-9624298/ |
-| chicken-strips.webp | https://www.pexels.com/photo/crispy-fried-chicken-tenders-with-dipping-sauce-29653191/ |
 
 The scroll-video frames in `../sequence/` are from a clip by Ron Lach on Pexels.
