@@ -80,7 +80,7 @@ npm run build:all
 ```
 
 `build:all` builds every client into `dist/<slug>/`. Deploy the `dist` folder to Vercel or Netlify and each demo lives at `yourdomain.com/<slug>/`.
-There's deliberately no index page, so prospects can't browse each other's demos. Every page also has `noindex`, and `robots.txt` blocks crawlers.
+With one client, the root address forwards to it (`/happyspk/` → `/happyspk/happys/`). With several, there's deliberately no index page, so visitors can't browse from one site to another. Every page also has `noindex`, and `robots.txt` blocks crawlers.
 
 ## What a config controls
 
