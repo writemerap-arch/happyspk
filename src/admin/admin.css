@@ -152,7 +152,7 @@ input[type=file] { font-size: 0.88rem; max-width: 100%; }
 }
 .a-brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; color: var(--a-ink); text-decoration: none; margin-right: auto; min-width: 0; }
 .a-brand > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.a-brand__logo { height: 34px; width: 34px; display: grid; place-items: center; background: #1c1915; border-radius: 8px; padding: 4px; flex: none; }
+.a-brand__logo { height: 34px; width: 34px; display: grid; place-items: center; background: #1c1915; color: #fff; border-radius: 8px; padding: 4px; flex: none; }
 .a-brand__logo svg, .a-brand__logo img { max-height: 100%; max-width: 100%; }
 .a-status { display: inline-flex; align-items: center; gap: 2px; background: #ece8e1; padding: 3px; border-radius: 9px; position: relative; }
 .a-status button { border: 0; background: transparent; padding: 0.35rem 0.75rem; min-height: 34px; border-radius: 7px; font-weight: 700; color: var(--a-ink-2); cursor: pointer; }

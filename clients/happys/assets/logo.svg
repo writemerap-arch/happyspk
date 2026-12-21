@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" role="img" aria-label="Happy's">
+  <!-- vector recreation of the Happy's sign: pink burger with a yellow crown, italic wordmark, yellow smile -->
+  <g transform="translate(6 18)">
+    <g fill="#ffc414">
+      <path d="M40 18 l7 -18 l7 18 Z"/><path d="M60 13 l7 -13 l7 13 Z"/><path d="M80 18 l7 -18 l7 18 Z"/>
+    </g>
+    <path d="M14 70 Q14 24 67 22 Q120 24 120 70 Z" fill="#ec1c7c"/>
+    <g fill="#fff"><ellipse cx="46" cy="42" rx="5" ry="3"/><ellipse cx="68" cy="34" rx="5" ry="3"/><ellipse cx="90" cy="44" rx="5" ry="3"/><ellipse cx="60" cy="54" rx="5" ry="3"/></g>
+    <rect x="8" y="76" width="118" height="15" rx="7.5" fill="currentColor"/>
+    <path d="M14 97 H120 Q118 124 67 126 Q16 124 14 97 Z" fill="#ec1c7c"/>
+  </g>
+  <text x="152" y="112" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-style="italic" font-size="92" letter-spacing="-3" fill="currentColor">HAPPY’S</text>
+  <path d="M200 132 Q340 172 520 124" fill="none" stroke="#ffc414" stroke-width="11" stroke-linecap="round"/>
+</svg>

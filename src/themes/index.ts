@@ -103,6 +103,43 @@ export const themes: Record<ThemeName, ThemeTokens> = {
         import('@fontsource/jost/500.css'),
       ]),
   },
+
+  /**
+   * Bright fast-food pop: night-navy signage, sunshine-yellow buttons, hot-pink stamps.
+   * Poster headlines in a tall condensed face, wordmark-style italic black headings.
+   */
+  'happy-pop': {
+    colors: {
+      bg: '#0a1029',
+      bg2: '#0f1739',
+      surface: '#16204a',
+      ink: '#fff8ee',
+      ink2: '#a9b2d8',
+      primary: '#ffc414',
+      onPrimary: '#0a1029',
+      accent: '#ec1c7c',
+      highlight: '#ff6fb1',
+      line: 'rgba(255,248,238,.14)',
+    },
+    fonts: {
+      display: "'Anton', Impact, 'Arial Narrow', sans-serif",
+      heading: "'Montserrat', system-ui, sans-serif",
+      body: "'Montserrat', system-ui, sans-serif",
+      mono: "'Montserrat', system-ui, sans-serif",
+      headingWeight: 900,
+    },
+    radius: '14px',
+    grain: 0.035,
+    loadFonts: () =>
+      Promise.all([
+        import('@fontsource/anton/400.css'),
+        import('@fontsource/montserrat/500.css'),
+        import('@fontsource/montserrat/600.css'),
+        import('@fontsource/montserrat/700.css'),
+        import('@fontsource/montserrat/900.css'),
+        import('@fontsource/montserrat/900-italic.css'),
+      ]),
+  },
 };
 
 export function applyTheme(name: ThemeName, overrides: Partial<ThemeTokens['colors']> = {}) {

@@ -5,7 +5,7 @@
 
 import type { Content, ModifierGroup, PrivateSettings, StoreSettings } from './shop/types';
 
-export type ThemeName = 'mafia-street' | 'fine-dining' | 'fresh-cafe';
+export type ThemeName = 'mafia-street' | 'fine-dining' | 'fresh-cafe' | 'happy-pop';
 
 export interface ThemeTokens {
   colors: {
@@ -133,6 +133,24 @@ export interface ShowcaseConfig {
   verify?: string;
 }
 
+/** Small fixed phrases the template prints. Each theme reads differently, so a client can reword them. */
+export interface SiteCopy {
+  /** photo caption prefix in the signatures section, e.g. 'Exhibit' → 'Exhibit 01 · Name' */
+  shotLabel: string;
+  /** button on a signature photo that opens the close-up viewer */
+  viewPhoto: string;
+  /** left and right labels on top of each signature card */
+  cardTop: [string, string];
+  /** prefix before an item's alias */
+  aka: string;
+  /** the four steps of the 3D showcase */
+  showcaseSteps: [string, string, string, string];
+  /** heading over the phone numbers in the Visit section */
+  callTitle: string;
+  /** last line on the build-your-own order ticket */
+  ticketFoot: string;
+}
+
 export interface ClientConfig {
   slug: string;
   name: string;
@@ -186,6 +204,8 @@ export interface ClientConfig {
     services: string[];
   };
   demo: { by: string; contact: string; note: string };
+  /** rewords the template's fixed phrases (defaults suit the mafia-street demo) */
+  copy?: Partial<SiteCopy>;
   /** online ordering + admin; without it the site keeps the simple call-to-order tray */
   shop?: ShopConfig;
 }

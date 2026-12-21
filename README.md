@@ -9,13 +9,14 @@ The shared template turns it into a scroll-animated site with the client's colou
 ```
 clients/
   _template/          ← copied by `npm run new-client`
+  happys/             ← Happy's, Gujrat (default; theme happy-pop)
   don-of-burgers/     ← first demo (Gujrat)
     config.ts         ← everything client-specific lives here
     research.md       ← sources + what to confirm with the owner
     assets/logo.svg, mascot.svg, photos/*.jpg
     assets/sequence/  ← scroll-video frames (made by `npm run frames`)
 src/
-  themes/index.ts     ← design packs: mafia-street, fine-dining, fresh-cafe
+  themes/index.ts     ← design packs: mafia-street, fine-dining, fresh-cafe, happy-pop
   sequence.ts         ← frame loader + canvas scrubber for the scroll video
   sections/render.ts  ← page sections generated from the config
   motion.ts           ← GSAP ScrollTrigger + Lenis choreography
@@ -53,7 +54,7 @@ npm install
 npm run dev
 ```
 
-Runs the default client (Don of Burgers) at http://localhost:5173. Add `?review` to the URL to outline every guessed field.
+Runs the default client (Happy's) at http://localhost:5173. Use `CLIENT=don-of-burgers npm run dev` for the first demo. Add `?review` to the URL to outline every guessed field.
 
 ```bash
 CLIENT=some-client npm run dev
@@ -88,6 +89,7 @@ There's deliberately no index page, so prospects can't browse each other's demos
 |---|---|
 | Colours | `theme` (pick a pack) + `themeOverrides` (any colour) |
 | Fonts / overall feel | the theme pack in `src/themes/index.ts` |
+| Fixed phrases ("Exhibit", "a.k.a.", "Call the Family"…) | `copy` |
 | Sections and their order | `sections: [...]` |
 | Menu | `menu.categories`: `layout: 'cards'` for hero items, `'list'` for price lists |
 | Photos | `photo: photo('id')` for the restaurant's own, `stock('id')` + `photoCredit` for a labelled stand-in |

@@ -4,7 +4,7 @@
  */
 import gsap from 'gsap';
 import type { ClientConfig, MenuItem } from '../types';
-import { esc, money } from '../sections/render';
+import { aliasLine, esc, money } from '../sections/render';
 import { lenis, reducedMotion } from '../motion';
 import type { Backend } from '../shop/backend';
 import { customerSteps, statusLabel } from '../shop/orders';
@@ -119,7 +119,7 @@ export function setupShopfront(cfg: ClientConfig, be: Backend, shop: ShopData): 
         ${item.photo ? `<div class="sheet__media"><img src="${item.photo}" alt="${esc(item.name)}"></div>` : ''}
         <div class="sheet__body">
           <h3 class="sheet__name">${esc(item.name)}</h3>
-          ${item.alias ? `<p class="sheet__alias">a.k.a. “${esc(item.alias)}”</p>` : ''}
+          ${item.alias ? `<p class="sheet__alias">${aliasLine(cfg, item.alias)}</p>` : ''}
           ${item.desc ? `<p class="sheet__desc">${esc(item.desc)}</p>` : ''}
           <p class="sheet__base">${$m(item.price)}${item.was ? ` <s>${$m(item.was)}</s>` : ''}${!can.ok ? ` · <b class="sheet__out">${esc(can.why ?? '')}</b>` : ''}</p>
           ${groups.map(groupHtml).join('')}

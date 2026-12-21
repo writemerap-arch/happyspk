@@ -10,10 +10,10 @@ const themeIdx = args.indexOf('--theme');
 const theme = themeIdx >= 0 ? args.splice(themeIdx, 2)[1] : 'mafia-street';
 const name = args.join(' ').trim();
 if (!name) {
-  console.error('Usage: npm run new-client -- "Restaurant Name" [--theme mafia-street|fine-dining|fresh-cafe]');
+  console.error('Usage: npm run new-client -- "Restaurant Name" [--theme mafia-street|fine-dining|fresh-cafe|happy-pop]');
   process.exit(1);
 }
-if (!['mafia-street', 'fine-dining', 'fresh-cafe'].includes(theme)) {
+if (!['mafia-street', 'fine-dining', 'fresh-cafe', 'happy-pop'].includes(theme)) {
   console.error(`Unknown theme "${theme}"`);
   process.exit(1);
 }

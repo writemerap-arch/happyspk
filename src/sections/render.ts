@@ -1,4 +1,4 @@
-import type { ClientConfig, MenuItem, MenuCategory } from '../types';
+import type { ClientConfig, MenuItem, MenuCategory, SiteCopy } from '../types';
 
 export const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -7,6 +7,22 @@ export const money = (cfg: ClientConfig, n: number) => `${cfg.currency} ${n.toLo
 
 export const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).map((w) => w[0].toUpperCase()).join('');
+
+const defaultCopy: SiteCopy = {
+  shotLabel: 'Exhibit',
+  viewPhoto: 'View the evidence',
+  cardTop: ['File Nº', 'Classified'],
+  aka: 'a.k.a.',
+  showcaseSteps: ['The Boss', 'Anatomy', 'Built', 'Yours'],
+  callTitle: 'Call the Family',
+  ticketFoot: 'Respect the Family',
+};
+export const copy = (cfg: ClientConfig): SiteCopy => ({ ...defaultCopy, ...cfg.copy });
+/** an item's alias line: 'a.k.a. “The Boss”', or just the alias when the client's `aka` is empty */
+export const aliasLine = (cfg: ClientConfig, alias: string) => {
+  const aka = copy(cfg).aka;
+  return aka ? `${esc(aka)} “${esc(alias)}”` : esc(alias);
+};
 
 const verify = (note?: string) => (note ? ` data-verify="${esc(note)}"` : '');
 
@@ -120,6 +136,7 @@ export function anatomy(cfg: ClientConfig) {
 
 export function signatures(cfg: ClientConfig) {
   const s = cfg.signatures;
+  const t = copy(cfg);
   const items = s.ids.map((id) => findItem(cfg, id)).filter(Boolean) as MenuItem[];
   return `
   <section class="family" id="family">
@@ -132,8 +149,8 @@ export function signatures(cfg: ClientConfig) {
             <figure class="evidence__shot${i === 0 ? ' is-first' : ''}" data-i="${i}">
               <span class="evidence__tape" aria-hidden="true"></span>
               ${it.photo ? `<img src="${it.photo}" alt="${esc(it.name)}">` : `<div class="evidence__ph">${esc(initials(it.name))}</div>`}
-              <figcaption>Exhibit ${String(i + 1).padStart(2, '0')} · ${esc(it.name)}</figcaption>
-              ${it.photo ? `<button class="evidence__view" data-view="${it.id}">View the evidence</button>` : ''}
+              <figcaption>${esc(t.shotLabel)} ${String(i + 1).padStart(2, '0')} · ${esc(it.name)}</figcaption>
+              ${it.photo ? `<button class="evidence__view" data-view="${it.id}">${esc(t.viewPhoto)}</button>` : ''}
             </figure>`,
             )
             .join('')}
@@ -146,9 +163,9 @@ export function signatures(cfg: ClientConfig) {
               .map(
                 (it, i) => `
               <article class="dossier${i === 0 ? ' is-active' : ''}" data-i="${i}" data-id="${it.id}"${verify(it.verify)}>
-                <div class="dossier__top"><span>File Nº ${String(i + 1).padStart(2, '0')}</span><span>Classified</span></div>
+                <div class="dossier__top"><span>${esc(t.cardTop[0])} ${String(i + 1).padStart(2, '0')}</span><span>${esc(t.cardTop[1])}</span></div>
                 <h3 class="dossier__name">${esc(it.name)}</h3>
-                ${it.alias ? `<p class="dossier__alias">a.k.a. “${esc(it.alias)}”</p>` : ''}
+                ${it.alias ? `<p class="dossier__alias">${aliasLine(cfg, it.alias)}</p>` : ''}
                 <p class="dossier__desc">${esc(it.desc ?? '')}</p>
                 <div class="dossier__foot">
                   <span class="stamp">${money(cfg, it.price)}</span>
@@ -172,6 +189,7 @@ export function showcase(cfg: ClientConfig) {
   const sc = cfg.showcase;
   const it = sc && findItem(cfg, sc.item);
   if (!sc || !it) return '';
+  const steps = copy(cfg).showcaseSteps;
   const labels = sc.layers
     .map(
       (l, i) => `<div class="slabel" data-layer="${i}"><i class="slabel__line"></i><span class="slabel__dot"></span>
@@ -194,13 +212,13 @@ export function showcase(cfg: ClientConfig) {
       </div>
 
       <ol class="showcase__steps" aria-hidden="true">
-        <li data-step="0">The Boss</li><li data-step="1">Anatomy</li><li data-step="2">Built</li><li data-step="3">Yours</li>
+        ${steps.map((x, i) => `<li data-step="${i}">${esc(x)}</li>`).join('')}
       </ol>
 
       <div class="showcase__outro">
         <p class="kicker">${esc(it.tags?.[0] ?? 'Signature')}</p>
         <h3 class="showcase__name">${esc(it.name)}</h3>
-        ${it.alias ? `<p class="showcase__alias">a.k.a. “${esc(it.alias)}”</p>` : ''}
+        ${it.alias ? `<p class="showcase__alias">${aliasLine(cfg, it.alias)}</p>` : ''}
         ${it.desc ? `<p class="showcase__desc">${esc(it.desc)}</p>` : ''}
         <div class="showcase__foot">
           <span class="stamp">${money(cfg, it.price)}</span>
@@ -243,7 +261,7 @@ function card(cfg: ClientConfig, it: MenuItem, n: number) {
     <div class="card__body">
       ${it.tags?.length ? `<div class="card__tags">${it.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
       <h4 class="card__name">${esc(it.name)}</h4>
-      ${it.alias ? `<p class="card__alias">a.k.a. “${esc(it.alias)}”</p>` : ''}
+      ${it.alias ? `<p class="card__alias">${aliasLine(cfg, it.alias)}</p>` : ''}
       ${it.desc ? `<p class="card__desc">${esc(it.desc)}</p>` : ''}
       <div class="card__foot">
         <span class="stamp">${price(cfg, it)}</span>
@@ -407,7 +425,7 @@ export function visit(cfg: ClientConfig) {
             <address>${v.address.map(esc).join('<br>')}</address>
           </div>
           <div class="panel" data-reveal>
-            <h3 class="panel__title">Call the Family</h3>
+            <h3 class="panel__title">${esc(copy(cfg).callTitle)}</h3>
             ${v.phones
               .map((p) => `<a class="phone" href="tel:${p.tel}"${verify(p.verify)}><small>${esc(p.label)}</small>${esc(p.display)}</a>`)
               .join('')}
