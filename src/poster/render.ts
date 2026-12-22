@@ -2,7 +2,7 @@
 import type { ClientConfig, MenuCategory, MenuItem } from '../types';
 import type { ShopData } from '../shop/types';
 import { esc, findItem, heat, money } from '../sections/render';
-import { etaMins, findCatalogItem, storeState } from '../shop/pricing';
+import { etaText, findCatalogItem, storeState } from '../shop/pricing';
 import { localNow } from '../shop/pricing';
 
 const phoneIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 2.8 9 2.2c.6-.1 1.2.2 1.5.8l1.3 3c.2.5.1 1.1-.4 1.5L9.9 8.8a12 12 0 0 0 5.3 5.3l1.3-1.5c.4-.5 1-.6 1.5-.4l3 1.3c.6.3.9.9.8 1.5l-.6 2.4c-.2.8-.8 1.3-1.6 1.3C10.800 18.700 5.300 13.200 5.300 4.400c0-.8.5-1.400 1.300-1.600z"/></svg>`;
@@ -169,10 +169,10 @@ export function menu(cfg: ClientConfig, builderHtml: string, shop: ShopData | nu
   let chip = '';
   if (shop) {
     const s = storeState(shop.store);
-    const eta = etaMins(shop.store, 'delivery', shop.store.zones[0]?.id);
+    const eta = etaText(shop.store, 'delivery', shop.store.zones[0]?.id);
     chip = `<div class="shopbar">${
       s.open
-        ? `<span class="openchip is-open"><i></i>Open now · ${shop.store.orderTypes.delivery ? `delivery in about ${eta} to ${eta + 20} min` : 'pickup only'}</span>`
+        ? `<span class="openchip is-open"><i></i>Open now · ${shop.store.orderTypes.delivery ? `delivery in about ${eta}` : 'pickup only'}</span>`
         : `<span class="openchip"><i></i>Closed · ${esc(s.message)}</span>`
     }${shop.content.announcement ? `<p class="announce">${esc(shop.content.announcement)}</p>` : ''}</div>`;
   }

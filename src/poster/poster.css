@@ -11,7 +11,8 @@
 }
 .is-poster::before { display: none; }
 .is-poster .btn { font-family: var(--font-body); font-weight: 900; border-radius: 999px; padding: 17px 28px; letter-spacing: .05em; box-shadow: none; }
-.is-poster .btn--solid:hover { transform: none; box-shadow: none; background: #fff; }
+.is-poster .btn--solid:hover { transform: none; box-shadow: none; }
+@media (hover: hover) { .is-poster .btn--solid:not(:disabled):hover { background: #fff; } }
 .is-poster .btn:active { transform: scale(.96) !important; }
 .is-poster .btn--sm { padding: 12px 20px; }
 .is-poster .incart { background: #fff; color: var(--black); font-family: var(--font-body); }
