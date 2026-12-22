@@ -20,7 +20,7 @@ export function setupSmoothScroll() {
 export function scrollToHash(hash: string) {
   const el = document.querySelector(hash) as HTMLElement | null;
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.4 });
+  if (lenis) lenis.scrollTo(el, { offset: document.body.classList.contains('is-poster') ? 0 : -70, duration: 1.4 });
   else el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
 }
 

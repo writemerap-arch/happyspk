@@ -139,6 +139,7 @@ export const themes: Record<ThemeName, ThemeTokens> = {
         import('@fontsource/montserrat/900.css'),
         import('@fontsource/montserrat/900-italic.css'),
         import('@fontsource/kaushan-script/400.css'),
+        import('@fontsource/anton/latin-400.css'),
       ]),
   },
 };

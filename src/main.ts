@@ -2,6 +2,9 @@ import cfg from '@client';
 import './styles.css';
 import { applyTheme } from './themes';
 import * as R from './sections/render';
+import * as P from './poster/render';
+import { setupPoster, intro as posterIntro } from './poster/motion';
+import './poster/poster.css';
 import { FrameSequence } from './sequence';
 import { setupClips } from './clips';
 import { setupSmoothScroll, setupScrollScenes, introReveal, reducedMotion } from './motion';
@@ -50,7 +53,7 @@ async function boot() {
 
   const has = (id: (typeof cfg.sections)[number]) => cfg.sections.includes(id);
   const app = document.getElementById('app')!;
-  app.innerHTML = [
+  const standard = () => [
     R.header(cfg),
     '<main>',
     has('hero') ? R.hero(cfg) : '',
@@ -64,7 +67,21 @@ async function boot() {
     R.footer(cfg),
     shop ? '' : R.tray(cfg),
     R.viewer(),
-  ].join('');
+  ];
+  const poster = () => [
+    P.header(cfg),
+    '<main>',
+    P.stage(cfg),
+    P.menu(cfg, builderMarkup(cfg, catalog), shop),
+    has('reviews') ? R.reviews(cfg) : '',
+    P.visit(cfg),
+    '</main>',
+    P.footer(cfg),
+    shop ? '' : R.tray(cfg),
+    R.viewer(),
+  ];
+  app.innerHTML = (cfg.poster ? poster() : standard()).join('');
+  document.body.classList.toggle('is-poster', !!cfg.poster);
 
   // Scroll video: mobile gets lighter frames.
   const mobile = window.matchMedia('(max-width: 899px)').matches;
@@ -90,12 +107,15 @@ async function boot() {
   setupShowcase(cfg);
 
   await Promise.all([fontsReady, firstFrames, new Promise((r) => setTimeout(r, reducedMotion ? 0 : 700))]);
+  // the poster's pinned opening goes first: everything below it is measured after its pin
+  if (cfg.poster) setupPoster(cfg, seq);
   setupScrollScenes(cfg, seq);
 
   document.body.classList.remove('is-loading');
   loader.classList.add('is-done');
   setTimeout(() => loader.remove(), 900);
-  introReveal();
+  if (cfg.poster) posterIntro();
+  else introReveal();
   setupClips(cfg.clips);
 }
 

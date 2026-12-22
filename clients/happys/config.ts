@@ -38,7 +38,16 @@ const config: ClientConfig = {
   currency: 'Rs',
   hashtags: ['Making you happy', '@HappysPakistan'],
   // no reviews section until real reviews are copied in (research.md)
-  sections: ['hero', 'anatomy', 'signatures', 'menu', 'visit'],
+  sections: ['hero', 'anatomy', 'menu', 'visit'],
+  poster: {
+    nav: [
+      { label: 'Burgers', href: '#cat-burgers', cat: 'burgers' },
+      { label: 'Deals', href: '#deals', cat: 'deals' },
+      { label: 'Make it better', href: '#builder', cat: 'builder' },
+      { label: 'Extras', href: '#extras', cat: 'extras' },
+      { label: 'Visit', href: '#visit', cat: 'visit' },
+    ],
+  },
   copy: {
     shotLabel: '',
     viewPhoto: 'Take a closer look',
@@ -53,7 +62,7 @@ const config: ClientConfig = {
 
   hero: {
     eyebrow: 'GTS Chowk · Gujrat',
-    headline: ['Making you happy', 'Burgers & wraps.'],
+    headline: ['Making you happy', 'Burgers', '& wraps'],
     sub: 'The sauciest, tastiest burgers and wraps in town. Delivered door to door across Gujrat.',
     ctas: [
       { label: 'Order online', href: '#menu', style: 'solid' },
@@ -68,10 +77,10 @@ const config: ClientConfig = {
     title: 'Saucy. Crispy. Happy.',
     sub: 'Our Fillet, layer by layer. Keep scrolling and it comes back together.',
     callouts: [
-      { y: 0.17, side: 'left', title: 'Sesame bun', note: 'Fillet burger, Rs 620' },
-      { y: 0.47, side: 'left', title: 'Crispy fillet', note: 'Bigger than the bun' },
-      { y: 0.69, side: 'left', title: 'Choose a sauce', note: 'Atomic, Chipotle, Garlic, Carolina' },
-      { y: 0.86, side: 'left', title: 'Make it better', note: 'Cheese, corn, jalapeno, olives' },
+      { y: 0.14, side: 'right', title: 'Sesame bun', note: 'Fillet burger, Rs 620' },
+      { y: 0.37, side: 'left', title: 'Crispy fillet', note: 'Bigger than the bun' },
+      { y: 0.69, side: 'right', title: 'Choose a sauce', note: 'Atomic, Chipotle, Garlic, Carolina' },
+      { y: 0.85, side: 'right', title: 'Make it better', note: 'Cheese, corn, jalapeno, olives' },
     ],
   },
 

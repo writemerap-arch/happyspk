@@ -18,7 +18,7 @@ export function builderMarkup(cfg: ClientConfig, catalog: Catalog) {
   return `
   <div class="builder" id="builder" data-cat="builder"${b.verify ? ` data-verify="${esc(b.verify)}"` : ''}>
     <div class="builder__stage">
-      ${item.photo ? `<img class="builder__photo" src="${item.photo}" alt="${esc(item.name)}" loading="lazy">` : ''}
+      ${cfg.poster && cfg.sequence ? '<canvas data-reel="builder" aria-hidden="true"></canvas>' : item.photo ? `<img class="builder__photo" src="${item.photo}" alt="${esc(item.name)}" loading="lazy">` : ''}
       <div class="ticket" aria-live="polite">
         <div class="ticket__head"><span>Order ticket</span><span>Nº <b data-ticket-no>0001</b></span></div>
         <ul class="ticket__lines" data-ticket-lines></ul>
@@ -112,6 +112,11 @@ export function setupBuilder(
     gsap.fromTo(ticketTotal, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
   };
 
+  const tell = (k: string, added: boolean) => {
+    const [gid, oid] = k.split(':');
+    const name = groups.find((g) => g.id === gid)?.options.find((o) => o.id === oid)?.name;
+    root.dispatchEvent(new CustomEvent('builder:pick', { detail: { name, added } }));
+  };
   const shake = (el: Element | null) => el && gsap.fromTo(el, { x: -6 }, { x: 0, duration: 0.4, ease: 'elastic.out(1, 0.3)' });
 
   root.addEventListener('click', (e) => {
@@ -125,16 +130,19 @@ export function setupBuilder(
       // pick-once options (a sauce) toggle like chips; stackable ones (patties) add one per tap
       if ((o.max ?? 1) === 1 && sel[inc]) {
         delete sel[inc];
+        tell(inc, false);
         return update(inc);
       }
       const inGroup = g.options.reduce((a, x) => a + (sel[optKey(g.id, x.id)] ?? 0), 0);
       if ((sel[inc] ?? 0) >= (o.max ?? 1) || inGroup >= g.max) return shake(t.closest('li'));
       sel[inc] = (sel[inc] ?? 0) + 1;
       update(inc);
+      tell(inc, true);
     } else if (dec && sel[dec]) {
       sel[dec]--;
       if (!sel[dec]) delete sel[dec];
       update(dec);
+      tell(dec, false);
     } else if (t.closest('[data-builder-reset]')) {
       sel = {};
       update();

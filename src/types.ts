@@ -165,6 +165,8 @@ export interface ClientConfig {
   currency: string;
   hashtags: string[];
   sections: SectionId[];
+  /** full-bleed poster layout (src/poster) instead of the standard sections; `sections` is then only used for reviews */
+  poster?: { nav: { label: string; href: string; /** data-cat it lights up for */ cat: string }[] };
   sequence?: SequenceConfig;
   /** Item videos: photo URL → looping clip that plays wherever that photo is shown big. */
   clips?: Record<string, string>;
