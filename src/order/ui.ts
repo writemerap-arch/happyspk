@@ -288,7 +288,7 @@ export function setupShopfront(cfg: ClientConfig, be: Backend, shop: ShopData): 
   }
 
   function flyTo(from: Element) {
-    const target = obar.hidden ? null : obar.querySelector('.obar__count');
+    const target = [...document.querySelectorAll('[data-order-btn]')].find((b) => b.getClientRects().length) ?? (obar.hidden ? null : obar.querySelector('.obar__count'));
     if (!target) return;
     const a = from.getBoundingClientRect();
     const b = target.getBoundingClientRect();
@@ -319,7 +319,18 @@ export function setupShopfront(cfg: ClientConfig, be: Backend, shop: ShopData): 
     const n = cart.count();
     const btn = obar.querySelector('button') as HTMLButtonElement;
     const showOrder = !n && liveOrder && isOpenOrder(liveOrder);
-    obar.hidden = drawer.open || (!n && !showOrder);
+    // a layout with its own order button (header / bottom dock) doesn't need the floating bar
+    const own = document.querySelectorAll<HTMLElement>('[data-order-btn]');
+    own.forEach((el) => {
+      const c = el.querySelector('[data-order-count]') as HTMLElement;
+      if (n && c.textContent !== String(n) && !reducedMotion) gsap.fromTo(c, { scale: 1.7 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
+      c.hidden = !n && !showOrder;
+      c.textContent = n ? String(n) : showOrder ? '●' : '';
+      el.querySelector('[data-order-label]')!.textContent = n ? $m(cart.quote().total) : showOrder && liveOrder ? statusLabel(liveOrder) : 'Order';
+      el.setAttribute('aria-label', n ? `Your order: ${n} item${n > 1 ? 's' : ''}` : showOrder && liveOrder ? `Track order #${liveOrder.no}` : 'Your order');
+      el.classList.toggle('is-live', !!(n || showOrder));
+    });
+    obar.hidden = own.length > 0 || drawer.open || (!n && !showOrder);
     document.body.classList.toggle('has-obar', !obar.hidden);
     if (n) {
       const q = cart.quote();
@@ -759,7 +770,7 @@ export function setupShopfront(cfg: ClientConfig, be: Backend, shop: ShopData): 
     if ('close' in b.dataset) {
       if (step === 'checkout') readForm();
       drawer.close();
-      if ('gotoMenu' in b.dataset) setTimeout(() => scrollToHash(document.querySelector('[data-lineup]') ? `#${document.querySelector('[data-lineup]')!.id}` : '#menu'), 60);
+      if ('gotoMenu' in b.dataset) setTimeout(() => scrollToHash('#menu'), 60);
       return;
     }
     if (b.dataset.step) {
@@ -931,7 +942,10 @@ export function setupShopfront(cfg: ClientConfig, be: Backend, shop: ShopData): 
       openItem(open.dataset.openItem!, open);
       return;
     }
-    if (t.closest('[data-open-cart]') && !t.closest('[data-obar]')) openDrawer('cart');
+    if (t.closest('[data-open-cart]') && !t.closest('[data-obar]')) {
+      if (!cart.count() && liveOrder && isOpenOrder(liveOrder)) openOrder(liveOrder.id, liveOrder.token);
+      else openDrawer('cart');
+    }
   });
 
   /* ---------------- start ---------------- */

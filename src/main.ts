@@ -69,7 +69,7 @@ async function boot() {
     R.viewer(),
   ];
   const poster = () => [
-    P.header(cfg),
+    P.header(cfg, shop),
     '<main>',
     P.stage(cfg),
     P.menu(cfg, builderMarkup(cfg, catalog), shop),

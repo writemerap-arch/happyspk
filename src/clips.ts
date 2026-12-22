@@ -3,7 +3,7 @@
  * place that shows that photo big (cards, favourites, banners, list rows, item sheet, close-up) plays the clip instead.
  * Swap an item's photo in the admin and the clip steps aside, so photo and video never disagree.
  */
-const PLACES = '.card__media img, .pick__media img:not([data-still]), .poster__media img, .btile__media img, .evidence__shot img, .deal > img, .sheet__media img, .inspect__stage img, img.builder__photo, img.row__img';
+const PLACES = '.card__media img, .mcard__media img:not([data-still]), .poster__media img, .evidence__shot img, .deal > img, .sheet__media img, .inspect__stage img, img.builder__photo, img.row__img';
 
 export function setupClips(clips: Record<string, string> | undefined) {
   const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;

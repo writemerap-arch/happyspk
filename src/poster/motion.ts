@@ -19,15 +19,15 @@ export function intro() {
 
 export function setupPoster(cfg: ClientConfig, seq: FrameSequence | null) {
   setupStage(cfg, seq);
-  document.querySelectorAll<HTMLElement>('[data-lineup]').forEach(setupLineup);
+  setupTabsFollow();
   setupBuilderBurger(seq);
   setupPhoneMenu();
   if (reducedMotion) return;
   // posters swing up onto the wall
   gsap.utils.toArray<HTMLElement>('[data-poster]').forEach((el, i) =>
-    gsap.from(el, { yPercent: 28, rotate: i % 2 ? 5 : -5, duration: 1, delay: phone() ? 0 : i * 0.09, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: '.pdeals', start: 'top 62%', once: true } }),
+    gsap.from(el, { yPercent: 28, rotate: i % 2 ? 5 : -5, duration: 1, delay: phone() ? 0 : i * 0.09, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: '.mwall', start: 'top 75%', once: true } }),
   );
-  gsap.from('.poster__price', { scale: 0, rotate: -60, duration: 0.7, delay: 0.55, stagger: 0.12, ease: 'back.out(2)', clearProps: 'transform', scrollTrigger: { trigger: '.pdeals', start: 'top 62%', once: true } });
+  gsap.from('.poster__price', { scale: 0, rotate: -60, duration: 0.7, delay: 0.55, stagger: 0.12, ease: 'back.out(2)', clearProps: 'transform', scrollTrigger: { trigger: '.mwall', start: 'top 75%', once: true } });
   gsap.from('.pfoot__word', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: '.pfoot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 }
 
@@ -50,7 +50,7 @@ function setupStage(cfg: ClientConfig, seq: FrameSequence | null) {
   gsap.set('.pstage__buy', { autoAlpha: 0 });
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger: root, start: 'top top', end: () => `+=${window.innerHeight * (small ? 2.6 : 3.2)}`, pin: '.pstage__pin', scrub: 0.5, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: root, start: 'top top', end: () => `+=${window.innerHeight * (small ? 1.15 : 1.6)}`, pin: '.pstage__pin', scrub: 0.5, invalidateOnRefresh: true },
     onUpdate: draw,
   });
   const rest = getComputedStyle(root).getPropertyValue('--rest');
@@ -73,36 +73,37 @@ function setupStage(cfg: ClientConfig, seq: FrameSequence | null) {
     .to({}, { duration: 0.05 }, 0.95);
 }
 
-/** Desktop: hover, focus or tap a name and it takes the screen (it also moves on by itself until you touch it). Phones: swipe. */
-function setupLineup(root: HTMLElement) {
-  const picks = [...root.querySelectorAll<HTMLElement>('.pick')];
-  const list = root.querySelector('.plineup__list') as HTMLElement;
-  const dots = [...root.querySelectorAll('.plineup__dots i')];
-  let at = 0;
-  let touched = reducedMotion;
-  let visible = false;
-  const go = (i: number) => {
-    if (i === at) return;
-    at = i;
-    picks.forEach((p, k) => {
-      p.classList.toggle('is-active', k === i);
-      p.querySelector('[data-pick]')!.setAttribute('aria-pressed', String(k === i));
+/** The tab of the section you're reading lights up, in the header and in the menu's own bar. */
+function setupTabsFollow() {
+  const secs = [...document.querySelectorAll<HTMLElement>('[data-sec]')];
+  const tabs = [...document.querySelectorAll<HTMLElement>('[data-ptab]')];
+  const bar = document.querySelector<HTMLElement>('[data-mtabs]');
+  let at = '';
+  const read = () => {
+    // just under the header, where a tapped section comes to rest
+    const line = parseFloat(getComputedStyle(document.querySelector('.msec') ?? secs[0]).scrollMarginTop) + 40;
+    let now = secs.filter((s) => s.getBoundingClientRect().top <= line).pop()?.dataset.sec ?? '';
+    if (now === 'menu') now = document.querySelector<HTMLElement>('.msec')?.dataset.sec ?? now; // the menu's title belongs to its first section
+    if (now === at) return;
+    at = now;
+    // past the opening shot the header turns solid and phones get the category bar
+    document.body.classList.toggle('is-browsing', now !== 'top' && now !== '');
+    tabs.forEach((t) => {
+      const on = t.dataset.ptab === now;
+      t.classList.toggle('is-active', on);
+      if (on) t.setAttribute('aria-current', 'true');
+      else t.removeAttribute('aria-current');
     });
-    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    const tab = bar?.querySelector<HTMLElement>('.is-active');
+    if (bar && tab) bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: reducedMotion ? 'auto' : 'smooth' });
   };
-  picks.forEach((p, i) => {
-    const hit = () => ((touched = true), root.classList.add('is-touched'), go(i));
-    const name = p.querySelector('[data-pick]')!;
-    p.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && !phone() && hit());
-    name.addEventListener('focus', () => !phone() && hit());
-    name.addEventListener('click', () => {
-      hit();
-      if (phone()) p.querySelector<HTMLElement>('[data-add]')?.click();
-    });
-  });
-  list.addEventListener('scroll', () => phone() && go(Math.min(picks.length - 1, Math.round(list.scrollLeft / Math.max(1, (list.scrollWidth - list.clientWidth) / Math.max(1, picks.length - 1))))), { passive: true });
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.6 }).observe(root.querySelector('.plineup__pin')!);
-  if (!reducedMotion) setInterval(() => !touched && visible && !phone() && !document.hidden && go((at + 1) % picks.length), 5000);
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => ((queued = false), read()));
+  }, { passive: true });
+  read();
 }
 
 /** The builder's burger pops open for every extra you add. */

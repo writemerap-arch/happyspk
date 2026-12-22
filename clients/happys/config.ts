@@ -48,12 +48,10 @@ const config: ClientConfig = {
   sections: ['hero', 'anatomy', 'menu', 'visit'],
   poster: {
     stills: ['zinger', 'grill', 'patty'],
+    short: { burgers: 'Burgers & wraps', deals: 'Deals', meal: 'Sides & drinks', sauces: 'Sauces', better: 'Extras' },
     nav: [
-      { label: 'Burgers', href: '#cat-burgers', cat: 'burgers' },
-      { label: 'Deals', href: '#deals', cat: 'deals' },
-      { label: 'Make it better', href: '#builder', cat: 'builder' },
-      { label: 'Extras', href: '#extras', cat: 'extras' },
-      { label: 'Visit', href: '#visit', cat: 'visit' },
+      { label: 'Make it better', href: '#builder' },
+      { label: 'Visit', href: '#visit' },
     ],
   },
   copy: {
@@ -73,7 +71,7 @@ const config: ClientConfig = {
     headline: ['Making you happy', 'Burgers', '& wraps'],
     sub: 'The sauciest, tastiest burgers and wraps in town. Delivered door to door across Gujrat.',
     ctas: [
-      { label: 'Order online', href: '#menu', style: 'solid' },
+      { label: 'See the menu', href: '#menu', style: 'solid' },
       { label: 'Make it better', href: '#builder', style: 'ghost' },
     ],
     burger: 'fillet',
