@@ -11,17 +11,6 @@ import mascot from './assets/mascot.svg?raw';
 // Happy's own food photos, cut from their Instagram posts (@happyspakistan)
 const photos = import.meta.glob('./assets/photos/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const photo = (name: string) => photos[`./assets/photos/${name}.webp`];
-// A looping video for every photo with the same name, made by scripts/item-videos
-const videos = import.meta.glob('./assets/videos/*.mp4', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const clips = Object.fromEntries(
-  Object.entries(videos).map(([file, url]) => [photo(file.split('/').pop()!.replace('.mp4', '')), url]).filter(([p]) => p),
-);
-// The scroll film: Happy's own Fillet coming apart, on a transparent background
-const frames = (size: 'desktop' | 'mobile') =>
-  Object.entries(import.meta.glob('./assets/sequence/*/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>)
-    .filter(([k]) => k.includes(`/${size}/`))
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, v]) => v);
 // Everything on this site is from Happy's own menu board (Instagram "MENU" highlight) and their posts.
 const burgerGroups = ['sauce', 'better', 'meal'];
 
@@ -38,7 +27,7 @@ const config: ClientConfig = {
   currency: 'Rs',
   hashtags: ['Making you happy', '@HappysPakistan'],
   // no reviews section until real reviews are copied in (research.md)
-  sections: ['hero', 'anatomy', 'signatures', 'menu', 'visit'],
+  sections: ['hero', 'signatures', 'menu', 'visit'],
   copy: {
     shotLabel: '',
     viewPhoto: 'Take a closer look',
@@ -48,9 +37,6 @@ const config: ClientConfig = {
     callTitle: 'Order via phone',
     ticketFoot: 'Making you happy :)',
   },
-  clips,
-  sequence: { desktop: frames('desktop'), mobile: frames('mobile'), heroShare: 0.16, cutout: true },
-
   hero: {
     eyebrow: 'GTS Chowk · Gujrat',
     headline: ['Making you happy', 'Burgers & wraps.'],
@@ -66,12 +52,13 @@ const config: ClientConfig = {
   anatomy: {
     kicker: '',
     title: 'Saucy. Crispy. Happy.',
-    sub: 'Our Fillet, layer by layer. Keep scrolling and it comes back together.',
+    sub: 'Every burger on a toasted sesame bun with our own sauces: Atomic, Chipotle, Garlic or Carolina.',
     callouts: [
-      { y: 0.17, side: 'left', title: 'Sesame bun', note: 'Fillet burger, Rs 620' },
-      { y: 0.47, side: 'left', title: 'Crispy chicken fillet', note: 'Bigger than the bun' },
-      { y: 0.69, side: 'left', title: 'Choose a sauce', note: 'Atomic, Chipotle, Garlic, Carolina' },
-      { y: 0.86, side: 'left', title: 'Make it better', note: 'Cheese, corn, jalapeno, olives' },
+      { y: 0.2, side: 'left', title: 'Sesame bun', note: 'Soft and toasted' },
+      { y: 0.42, side: 'left', title: 'Golden all over', note: 'Holds up to the last bite' },
+      { y: 0.6, side: 'left', title: 'Extra cheese', note: 'Make it better for Rs 50' },
+      { y: 0.73, side: 'left', title: 'The chicken', note: 'Fillet, Zinger, Grill or Patty' },
+      { y: 0.86, side: 'left', title: 'Our sauces', note: 'Atomic, Chipotle, Garlic, Carolina' },
     ],
   },
 
@@ -244,7 +231,7 @@ const config: ClientConfig = {
       banners: [
         { id: 'burger-deal', title: 'Delicious Burger Deal', sub: '1 Fillet, 1 Zinger, 1 Loaded Fries and a 1.5 L cold drink. Rs 1,999 instead of Rs 2,330.', image: photo('burger-deal'), itemId: 'burger-deal', cta: 'Get the deal', active: true },
         { id: 'strips', title: 'Introducing Chicken Strips', sub: 'Crispy on the outside, tender on the inside. Rs 599.', image: photo('strips'), itemId: 'chicken-strips', cta: 'Try the strips', active: true },
-        { id: 'meal', title: 'Make it a meal', sub: 'Add fries & drinks to any burger for Rs 290.', image: photo('meal'), itemId: 'fries-drinks', cta: 'Add fries & drinks', active: true },
+        { id: 'meal', title: 'Make it a meal', sub: 'Add fries & drinks to any burger for Rs 290.', image: photo('fillet-pair'), itemId: 'fries-drinks', cta: 'Add fries & drinks', active: true },
       ],
     },
     private: {

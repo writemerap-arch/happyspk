@@ -3,7 +3,6 @@ import './styles.css';
 import { applyTheme } from './themes';
 import * as R from './sections/render';
 import { FrameSequence } from './sequence';
-import { setupClips } from './clips';
 import { setupSmoothScroll, setupScrollScenes, introReveal, reducedMotion } from './motion';
 import { setupOrdering, setupTabs, setupViewer } from './menu';
 import { builderMarkup, setupBuilder } from './builder';
@@ -96,7 +95,6 @@ async function boot() {
   loader.classList.add('is-done');
   setTimeout(() => loader.remove(), 900);
   introReveal();
-  setupClips(cfg.clips);
 }
 
 boot();

@@ -1,7 +1,7 @@
 # Making a client's scroll video
 
 The hero and the "Built to make you smile" turntable are driven by a short video, cut into frames that play forward and backward as you scroll.
-Happy's scroll film and item videos are made in code from their own photos, see `scripts/item-videos/README.md`. The steps below are for a filmed or AI-generated clip instead.
+Happy's has no scroll clip yet: the section is switched off until there is a clip of their own burger.
 Replace it with the client's own burger before the demo goes in front of them.
 
 You need **one 5–15 second vertical clip of their signature burger, turning slowly on a dark background.** There are two ways to get it.
