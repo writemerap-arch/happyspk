@@ -807,3 +807,9 @@ body.review .row[data-verify], body.review .phone[data-verify] { position: relat
   [data-theme='happy-pop'] .callout { margin-top: -56px; }
   [data-theme='happy-pop'] .callout:nth-last-of-type(1) { margin-top: 26px; }
 }
+[data-theme='happy-pop'] .row__img { width: 132px; height: 99px; border-radius: 10px; object-fit: cover; }
+@media (max-width: 899px) {
+  [data-theme='happy-pop'] .row:has(.row__img) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 10px; padding: 14px 0; }
+  [data-theme='happy-pop'] .row__img { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 16 / 11; margin: 0; }
+  [data-theme='happy-pop'] .row:has(.row__img) .row__dots { display: none; }
+}

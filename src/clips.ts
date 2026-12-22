@@ -1,9 +1,9 @@
 /**
  * Menu item videos. The config pairs a photo with a clip (`clips: { [photoUrl]: videoUrl }`), and every
- * place that shows that photo big (cards, favourites, banners, item sheet, close-up) plays the clip instead.
+ * place that shows that photo big (cards, favourites, banners, list rows, item sheet, close-up) plays the clip instead.
  * Swap an item's photo in the admin and the clip steps aside, so photo and video never disagree.
  */
-const PLACES = '.card__media img, .evidence__shot img, .deal > img, .sheet__media img, .inspect__stage img, img.builder__photo';
+const PLACES = '.card__media img, .evidence__shot img, .deal > img, .sheet__media img, .inspect__stage img, img.builder__photo, img.row__img';
 
 export function setupClips(clips: Record<string, string> | undefined) {
   const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
