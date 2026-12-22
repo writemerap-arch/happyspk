@@ -25,6 +25,13 @@ const frames = (size: 'desktop' | 'mobile') =>
 // Everything on this site is from Happy's own menu board (Instagram "MENU" highlight) and their posts.
 const burgerGroups = ['sauce', 'better', 'meal'];
 
+// Real orders: the Supabase project's URL and its *publishable* key (both are public; never put a secret key here).
+// Empty = demo mode, where orders stay in the visitor's browser. Steps: docs/GO-LIVE.md
+const live = {
+  url: import.meta.env.VITE_SUPABASE_URL ?? '',
+  key: import.meta.env.VITE_SUPABASE_KEY ?? '',
+};
+
 const config: ClientConfig = {
   slug: 'happys',
   name: 'Happy’s',
@@ -212,12 +219,12 @@ const config: ClientConfig = {
   // Online ordering + admin (/admin/). Everything here is a starting point the owner edits in the admin.
   // backend 'demo' keeps orders in the browser for pitching; see docs/GO-LIVE.md for real orders.
   shop: {
-    backend: { kind: 'demo' },
+    backend: live.url ? { kind: 'supabase', url: live.url, anonKey: live.key } : { kind: 'demo' },
     demoPin: '1234',
     store: {
       status: 'open',
-      // the demo takes orders around the clock; switch on in Admin → Settings to follow the hours below
-      useHours: false,
+      // the demo takes orders around the clock; real orders follow the opening hours below
+      useHours: !!live.url,
       timezone: 'Asia/Karachi',
       orderTypes: { delivery: true, pickup: true },
       prepMins: 20,

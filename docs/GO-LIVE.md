@@ -5,10 +5,9 @@ the owner's tablet and the customer's phone are different browsers. When a clien
 them to **Supabase** (free tier: Postgres, logins, live updates, photo storage). It takes about
 15 minutes and no server.
 
-> **Not yet proven against a live project.** The database side (`supabase/schema.sql`) is tested on
-> Postgres 16: pricing parity with the website, row-level security, roles, expiry, spam limits
-> (`PGTEST_DB=<db> npm test`). The browser adapter (`src/shop/backend/supabase.ts`) has not been
-> run against a real Supabase project yet. Do one full test order before handing it over (step 7).
+> **Tested** end to end on Supabase's own software running locally (Postgres, logins, live updates, photo
+> storage): cash and wallet orders, status updates, promo codes, sold-out, closing, photo uploads, and what a
+> visitor with the public key can reach. Still do one full test order on the real project before handing over (step 7).
 
 ## 1. Create the project
 
@@ -53,18 +52,12 @@ To remove someone, delete them under **Authentication → Users**.
 
 ## 4. Point the site at it
 
-1. In Supabase, open **Project Settings → API** and copy the **Project URL** and the **anon public** key. The anon key is meant to be public; the security comes from step 2.
-2. In `clients/<slug>/config.ts`, set:
+1. In Supabase, open **Project Settings → API Keys** and copy the **Project URL** and the **publishable** key (`sb_publishable_…`; the older "anon public" key works too). It is meant to be public; the security comes from step 2.
+2. Put them in `live` at the top of `clients/happys/config.ts` (`url` and `key`). While they're empty the site runs in demo mode. Other clients: set `shop.backend` to `{ kind: 'supabase', url, anonKey }`.
 
-```ts
-shop: {
-  backend: { kind: 'supabase', url: 'https://xxxx.supabase.co', anonKey: 'eyJ…' },
-  // remove demoPin: it only applies to the demo
-  ...
-}
-```
+To try it on your own machine first, start the site with `VITE_SUPABASE_URL=… VITE_SUPABASE_KEY=… npm run dev`.
 
-Never put the **service_role** key in the config. It bypasses every rule above.
+Never put the **secret** (`sb_secret_…` / service_role) key in the config. It bypasses every rule above.
 
 ## 5. Replace the demo values
 
@@ -73,8 +66,7 @@ Before real customers see it, confirm with the owner and fix in the config (or l
 - **Delivery areas:** the 7 Gujrat zones, fees and minimums are placeholders
 - **Wallet accounts:** the JazzCash/Easypaisa numbers are `0000 0000000`. Put the real account title and number, and upload the QR from the wallet app. If the owner only wants cash, turn wallet off
 - **WhatsApp number:** empty in the demo
-- **Opening hours:** turn on "Only take orders during opening hours" and fill the table
-- **Promo codes:** `HAPPY10` is a demo code
+- **Opening hours:** real orders follow the hours in the config (every day 2:00 PM to 12:00 AM); check them
 - **Riders:** "Rider 1/2" are placeholders
 
 ## 6. Publish

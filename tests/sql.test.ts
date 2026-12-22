@@ -94,7 +94,7 @@ describe.skipIf(!DB)('SQL backend (supabase/schema.sql)', () => {
 
     const cook = '00000000-0000-0000-0000-00000000000c';
     const boss = '00000000-0000-0000-0000-00000000000b';
-    sql(`insert into auth.users values ('${cook}', 'c@x'), ('${boss}', 'b@x'); insert into staff values ('${cook}', 'Cook', 'kitchen'), ('${boss}', 'Boss', 'owner')`);
+    sql(`insert into auth.users (id, email) values ('${cook}', 'c@x'), ('${boss}', 'b@x'); insert into staff values ('${cook}', 'Cook', 'kitchen'), ('${boss}', 'Boss', 'owner')`);
     const asCook = { role: 'authenticated', sub: cook };
     const asBoss = { role: 'authenticated', sub: boss };
     expect(sql('select count(*) from orders', asCook)).toBe('1');

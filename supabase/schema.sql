@@ -8,8 +8,6 @@
 --  (tests/sql.test.ts runs the same cases against both).
 -- =====================================================================
 
-create extension if not exists pgcrypto;
-
 -- ---------- data ----------
 
 -- menu, posters, settings: one JSON document each (edited from /admin/)
@@ -269,7 +267,7 @@ declare
   method text := case when req->>'payment' = 'wallet' then 'wallet' else 'cod' end;
   code text := upper(trim(coalesce(req->>'coupon', '')));
   cp jsonb; q jsonb; today text; at text := public.dob_iso(now());
-  v_id uuid := gen_random_uuid(); tok text := encode(gen_random_bytes(12), 'hex'); ono bigint;
+  v_id uuid := gen_random_uuid(); tok text := replace(gen_random_uuid()::text, '-', ''); ono bigint;
   v_doc jsonb; landmark text;
 begin
   if catalog is null or store is null then return jsonb_build_object('ok', false, 'errors', jsonb_build_array('The shop isn’t set up yet')); end if;
