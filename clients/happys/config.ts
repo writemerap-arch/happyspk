@@ -229,17 +229,17 @@ const config: ClientConfig = {
       orderTypes: { delivery: true, pickup: true },
       prepMins: 20,
       busyExtraMins: 15,
-      // areas, fees and minimums are placeholders: confirm with the owner (research.md)
+      // flat Rs 100 delivery, no minimum order; the area list still needs the owner's OK (Admin → Settings)
       zones: [
-        { id: 'shah-hussain', name: 'Shah Hussain Road & GTS Chowk', fee: 100, minOrder: 500, etaMins: 15 },
-        { id: 'railway-road', name: 'Railway Road & Sargodha Road', fee: 120, minOrder: 600, etaMins: 20 },
-        { id: 'kutchery', name: 'Kutchery Chowk & Rehman Shaheed Road', fee: 150, minOrder: 700, etaMins: 20 },
-        { id: 'model-town', name: 'Model Town', fee: 150, minOrder: 700, etaMins: 25 },
-        { id: 'bhimber-road', name: 'Bhimber Road', fee: 200, minOrder: 900, etaMins: 25 },
-        { id: 'jalalpur-road', name: 'Jalalpur Jattan Road', fee: 200, minOrder: 1000, etaMins: 30 },
-        { id: 'uog', name: 'University of Gujrat (Hafiz Hayat)', fee: 250, minOrder: 1000, etaMins: 35 },
+        { id: 'shah-hussain', name: 'Shah Hussain Road & GTS Chowk', fee: 100, minOrder: 0, etaMins: 15 },
+        { id: 'railway-road', name: 'Railway Road & Sargodha Road', fee: 100, minOrder: 0, etaMins: 20 },
+        { id: 'kutchery', name: 'Kutchery Chowk & Rehman Shaheed Road', fee: 100, minOrder: 0, etaMins: 20 },
+        { id: 'model-town', name: 'Model Town', fee: 100, minOrder: 0, etaMins: 25 },
+        { id: 'bhimber-road', name: 'Bhimber Road', fee: 100, minOrder: 0, etaMins: 25 },
+        { id: 'jalalpur-road', name: 'Jalalpur Jattan Road', fee: 100, minOrder: 0, etaMins: 30 },
+        { id: 'uog', name: 'University of Gujrat (Hafiz Hayat)', fee: 100, minOrder: 0, etaMins: 35 },
       ],
-      freeDeliveryOver: 3000,
+      freeDeliveryOver: 0,
       tax: { label: 'GST', rate: 0, inclusive: true },
       payments: {
         cod: true,

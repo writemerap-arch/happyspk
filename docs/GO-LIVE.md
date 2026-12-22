@@ -63,7 +63,7 @@ Never put the **secret** (`sb_secret_…` / service_role) key in the config. It 
 
 Before real customers see it, confirm with the owner and fix in the config (or later in **Admin → Settings**):
 
-- **Delivery areas:** the 7 Gujrat zones, fees and minimums are placeholders
+- **Delivery areas:** flat Rs 100 with no minimum; confirm the list of 7 Gujrat areas
 - **Wallet accounts:** the JazzCash/Easypaisa numbers are `0000 0000000`. Put the real account title and number, and upload the QR from the wallet app. If the owner only wants cash, turn wallet off
 - **WhatsApp number:** empty in the demo
 - **Opening hours:** real orders follow the hours in the config (every day 2:00 PM to 12:00 AM); check them
