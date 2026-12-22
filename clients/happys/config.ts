@@ -40,6 +40,7 @@ const config: ClientConfig = {
   // no reviews section until real reviews are copied in (research.md)
   sections: ['hero', 'anatomy', 'menu', 'visit'],
   poster: {
+    stills: ['zinger', 'grill', 'patty'],
     nav: [
       { label: 'Burgers', href: '#cat-burgers', cat: 'burgers' },
       { label: 'Deals', href: '#deals', cat: 'deals' },

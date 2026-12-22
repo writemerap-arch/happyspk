@@ -20,8 +20,9 @@
 .pnav { gap: 20px; }
 .is-poster .pnav.is-solid { background: transparent; backdrop-filter: none; border-color: transparent; }
 /* logo, links and phone each sit on their own black pill, so they read on red, yellow, white and black alike */
-.is-poster .pnav .nav__logo { width: 134px; padding: 9px 16px; border-radius: 999px; background: var(--black); }
-@media (max-width: 480px) { .is-poster .pnav .nav__logo { width: 118px; } }
+.is-poster .pnav .nav__logo svg { overflow: visible; }
+.is-poster .pnav .nav__logo { width: 142px; padding: 9px 22px 9px 14px; border-radius: 999px; background: var(--black); }
+@media (max-width: 480px) { .is-poster .pnav .nav__logo { width: 124px; } }
 .pnav__links { margin: 0 auto; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--black); }
 .pnav__links a { padding: 9px 17px; border-radius: 999px; font-size: .86rem; font-weight: 700; text-decoration: none; color: #fff; transition: background .25s, color .25s; }
 .pnav__links a:hover { background: rgba(255,255,255,.14); }
@@ -121,6 +122,8 @@
 .plineup .announce { color: #fff; }
 .plineup__list { list-style: none; margin: 0; padding: 0; }
 .plineup__dots { display: none; }
+.pick.is-active [data-still] { animation: push 9s cubic-bezier(.2,.6,.3,1) both; transform-origin: 50% 62%; }
+@keyframes push { from { transform: scale(1); } to { transform: scale(1.12); } }
 @media (min-width: 900px) {
   .plineup__head { flex-direction: column; align-items: flex-start; }
   .plineup .openchip { padding-left: 0; background: none; letter-spacing: 0; }
@@ -142,7 +145,7 @@
   .plineup__head { padding-inline: 20px; margin-bottom: 16px; }
   .plineup__head { gap: 6px 14px; }
   .plineup__head .shopbar { gap: 4px 14px; font-size: .85rem; } .plineup__head .openchip { padding: 4px 0; background: none; letter-spacing: 0; }
-  .plineup__head h2 { width: 100%; font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; font-size: min(11.4vw, 4.6rem); line-height: 1.05; white-space: nowrap; }
+  .plineup__head h2 { width: 100%; font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; font-size: min(10.8vw, 4.6rem); line-height: 1.05; white-space: nowrap; }
   .plineup__list { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 20px; scrollbar-width: none; }
   .plineup__list::-webkit-scrollbar { display: none; }
   .pick { position: relative; flex: 0 0 84vw; scroll-snap-align: center; height: min(124vw, max(58svh, 350px)); border-radius: 26px; overflow: hidden; background: #1a0506; display: flex; flex-direction: column; justify-content: space-between; }

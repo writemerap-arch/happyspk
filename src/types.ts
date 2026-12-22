@@ -166,7 +166,7 @@ export interface ClientConfig {
   hashtags: string[];
   sections: SectionId[];
   /** full-bleed poster layout (src/poster) instead of the standard sections; `sections` is then only used for reviews */
-  poster?: { nav: { label: string; href: string; /** data-cat it lights up for */ cat: string }[] };
+  poster?: { nav: { label: string; href: string; /** data-cat it lights up for */ cat: string }[]; /** items shown whole in the full-screen picker: photo with a slow camera push instead of the video */ stills?: string[] };
   sequence?: SequenceConfig;
   /** Item videos: photo URL → looping clip that plays wherever that photo is shown big. */
   clips?: Record<string, string>;

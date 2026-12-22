@@ -78,7 +78,7 @@ function lineup(cfg: ClientConfig, c: MenuCategory, top: string) {
           .map(
             (it, i) => `
         <li class="pick${i ? '' : ' is-active'}${it.soldOut ? ' is-soldout' : ''}" data-id="${it.id}">
-          <div class="pick__media">${it.photo ? `<img src="${it.photo}" alt="${esc(it.name)}"${i ? ' loading="lazy"' : ''}>` : ''}</div>
+          <div class="pick__media">${it.photo ? `<img src="${it.photo}" alt="${esc(it.name)}"${i ? ' loading="lazy"' : ''}${cfg.poster!.stills?.includes(it.id) ? ' data-still' : ''}>` : ''}</div>
           <button class="pick__name" type="button" data-pick aria-pressed="${!i}">${esc(it.name)}</button>
           <div class="pick__buy">
             <span class="pick__price">${price(cfg, it)}</span>${heat(it.heat)}
