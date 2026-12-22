@@ -100,7 +100,7 @@ function setupStoryScenes(cfg: ClientConfig, seq: FrameSequence | null) {
   const anatCanvas = document.querySelector<HTMLCanvasElement>('[data-reel="anatomy"]');
   if (anatomy) {
     const callouts = gsap.utils.toArray<HTMLElement>('.callout');
-    const reel = seq && anatCanvas ? new SequenceCanvas(anatCanvas, seq, { fit: 'contain', anchorY: 0.5, range: [heroShare, 1], anchorX: 1, feather: [0.42, 0, 0.14, 0.16] }) : null;
+    const reel = seq && anatCanvas ? new SequenceCanvas(anatCanvas, seq, { fit: 'contain', anchorY: 0.5, range: [heroShare, 1], anchorX: 1, feather: cfg.sequence?.cutout ? undefined : [0.42, 0, 0.14, 0.16] }) : null;
     reel?.draw(0, true);
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -113,13 +113,16 @@ function setupStoryScenes(cfg: ClientConfig, seq: FrameSequence | null) {
       },
     });
     tl.fromTo('.anatomy__frame', { scale: 0.88, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.15, ease: 'power2.out' }, 0);
-    const slot = 0.8 / Math.max(callouts.length, 1);
+    // a cut-out film ends with the burger closing again (last fifth): its labels finish earlier and clear out for that
+    const closes = !!cfg.sequence?.cutout;
+    const slot = (closes ? 0.62 : 0.8) / Math.max(callouts.length, 1);
     callouts.forEach((el, i) => {
       const at = 0.12 + i * slot;
       tl.fromTo(el, { opacity: 0, x: el.classList.contains('callout--left') ? 24 : -24 }, { opacity: 1, x: 0, duration: slot * 0.35 }, at);
       tl.fromTo(el.querySelector('.callout__line'), { scaleX: 0 }, { scaleX: 1, duration: slot * 0.35 }, at);
     });
-    tl.to({}, { duration: 0.08 });
+    if (closes) tl.to('.callouts', { opacity: 0, duration: 0.05 }, 0.77).to({}, { duration: 0.18 });
+    else tl.to({}, { duration: 0.08 });
   }
 
   // Family: dossiers + evidence photos change as you scroll.

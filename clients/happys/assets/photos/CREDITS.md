@@ -1,15 +1,17 @@
-# Photos
+# Photos and videos
 
-All photos are cut from Happy's own Instagram posts (@happyspakistan), except two free Pexels photos used until Happy's posts their own:
+Every picture here is the first frame of the video with the same name in `../videos/`. The videos and the scroll
+film (`../sequence/`) are made in code by `scripts/item-videos/` from cut-outs of real photos:
 
-| File | Item | Source |
-|---|---|---|
-| fillet.webp | Fillet | Instagram post DVLvhJ3DG4w (Special Ramadan Offer) |
-| fillet-pair.webp | Make it a meal banner | Instagram post DGttJtBKxeu (Ramadan Feast) |
-| zinger.webp, burger-deal.webp, loaded-fries.webp | Zinger, Burger Deal, Loaded Fries | Instagram post DYW_YyXKmTD (Delicious Burger Deal) |
-| strips.webp | Chicken Strips | Instagram post DP0emZojCFU |
-| wings.webp | Wings + Dip | Instagram post CJyRWU-MSyf (Crispy Hot Wings) |
-| grill.webp | Grill | Instagram post CGurYFwMdnl (Grill Deal) |
-| tortilla-wrap.webp | Tortilla Wrap | Instagram post Ca1RAmvqJqz (Super Deal) |
-| patty.webp | Patty | Pexels 41417453, "Fresh Crispy Chicken Burger on Wooden Board" (free Pexels licence) |
-| grill-wrap.webp | Grill Wrap | Pexels 32538756 by Cristhian David Duarte (free Pexels licence) |
+| Item | Source photo |
+|---|---|
+| Fillet, scroll film | Happy's Instagram post DVLvhJ3DG4w (Special Ramadan Offer) |
+| Zinger | Happy's post DYW_YyXKmTD (Delicious Burger Deal). The corner hidden behind the Fillet is rebuilt from the burger's own visible side |
+| Patty | Happy's post CNpHrGoD_zD (Ramadan Hours) |
+| Grill | Happy's post CGurYFwMdnl (Grill Deal) |
+| Tortilla Wrap, drink cup | Happy's post Ca1RAmvqJqz (Super Deal) |
+| Loaded Fries | Happy's post DVLvhJ3DG4w. Box walls hidden behind other items are repainted |
+| Chicken Strips | Happy's post DP0emZojCFU |
+| Wings + Dip | Happy's post CJyRWU-MSyf (Crispy Hot Wings) |
+| Burger Deal, meal | the cut-outs above, plus the bottle (DYW_YyXKmTD) and fries (DGttJtBKxeu) |
+| **Grill Wrap** | **Not Happy's own:** Pexels 32538756 by Cristhian David Duarte (free Pexels licence), until Happy's has a photo |
