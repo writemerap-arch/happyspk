@@ -85,6 +85,8 @@ export interface SequenceConfig {
   mobile: string[];
   /** Share of the clip played while scrolling out of the hero (rest plays in the pinned anatomy). */
   heroShare?: number;
+  /** Frames are a cut-out on transparency: no edge feathering needed. */
+  cutout?: boolean;
   /** Shown small under the video, e.g. footage credit. */
   credit?: string;
   verify?: string;
@@ -164,6 +166,8 @@ export interface ClientConfig {
   hashtags: string[];
   sections: SectionId[];
   sequence?: SequenceConfig;
+  /** Item videos: photo URL → looping clip that plays wherever that photo is shown big. */
+  clips?: Record<string, string>;
   showcase?: ShowcaseConfig;
 
   hero: {

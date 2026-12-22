@@ -14,6 +14,7 @@ clients/
     research.md       ← sources + what to confirm with the owner
     assets/logo.svg, mascot.svg, photos/*.jpg
     assets/sequence/  ← scroll-video frames (made by `npm run frames`)
+    assets/videos/    ← looping item videos, paired with photos of the same name through `clips` in the config
 src/
   themes/index.ts     ← design packs: mafia-street, fine-dining, fresh-cafe, happy-pop
   sequence.ts         ← frame loader + canvas scrubber for the scroll video
