@@ -209,8 +209,12 @@ export function visit(cfg: ClientConfig) {
       <p class="pvisit__serv">${v.services.map((s) => `<span>${esc(s)}</span>`).join('')}</p>
     </div>
     <div class="pvisit__map">
-      <iframe title="Map to ${esc(cfg.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${q}&output=embed"></iframe>
-      <a class="btn btn--solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Get directions</a>
+      ${
+        v.mapQuery
+          ? `<iframe title="Map to ${esc(cfg.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${q}&output=embed"></iframe>
+      <a class="btn btn--solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Get directions</a>`
+          : `<div class="pvisit__nomap">${cfg.mascot ?? ''}<p>Map goes here once the address is in</p></div>`
+      }
     </div>
   </section>`;
 }

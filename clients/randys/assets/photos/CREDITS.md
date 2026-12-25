@@ -1,5 +1,9 @@
 # Photos and videos
 
+**Sample pictures.** They come from the earlier Happy's site: most are cut from Happy's own Instagram posts, so they
+must be replaced with Randy's own photos before the site is used for a real business. The packaging in the wings and
+meal pictures has had its logo replaced with the sample Randy's logo.
+
 Every picture here is the first frame of the video with the same name in `../videos/`. The videos and the scroll
 film (`../sequence/`) are made in code by `scripts/item-videos/` from cut-outs of real photos:
 

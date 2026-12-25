@@ -4,7 +4,7 @@ Turns photo cut-outs (`cutouts/*.webp`, transparent) into looping menu videos. T
 scroll film, is a 3D model instead (`burger3d/`), built after Happy's own photos. No video footage and no paid tools.
 
     pip install numpy opencv-python-headless pillow      # and ffmpeg on the PATH
-    A=../../clients/happys/assets
+    A=../../clients/randys/assets
     python3 render.py zinger out        # out/zinger.mp4 and its poster out/zinger.webp
     python3 render.py sheet zinger x.png   # quick contact sheet, for trying changes
 

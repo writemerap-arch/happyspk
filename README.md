@@ -9,7 +9,7 @@ The shared template turns it into a scroll-animated site with the client's colou
 ```
 clients/
   _template/          ← copied by `npm run new-client`
-  happys/             ← Happy's, Gujrat (theme happy-pop)
+  randys/             ← Randy's, sample site with placeholder details (theme happy-pop)
     config.ts         ← everything client-specific lives here
     research.md       ← sources + what to confirm with the owner
     assets/logo.svg, mascot.svg, photos/*.jpg
@@ -54,7 +54,7 @@ npm install
 npm run dev
 ```
 
-Runs Happy's at http://localhost:5173. Add `?review` to the URL to outline every guessed field.
+Runs Randy's at http://localhost:5173. Add `?review` to the URL to outline every guessed field.
 
 ```bash
 CLIENT=some-client npm run dev
@@ -81,7 +81,7 @@ npm run build:all
 ```
 
 `build:all` builds every client into `dist/<slug>/`. Deploy the `dist` folder to Vercel or Netlify and each demo lives at `yourdomain.com/<slug>/`.
-With one client, the root address forwards to it (`/happyspk/` → `/happyspk/happys/`). With several, there's deliberately no index page, so visitors can't browse from one site to another. Every page also has `noindex`, and `robots.txt` blocks crawlers.
+With one client, the root address forwards to it (`/happyspk/` → `/happyspk/randys/`). With several, there's deliberately no index page, so visitors can't browse from one site to another. Every page also has `noindex`, and `robots.txt` blocks crawlers.
 
 ## What a config controls
 

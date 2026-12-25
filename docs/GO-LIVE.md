@@ -53,7 +53,7 @@ To remove someone, delete them under **Authentication → Users**.
 ## 4. Point the site at it
 
 1. In Supabase, open **Project Settings → API Keys** and copy the **Project URL** and the **publishable** key (`sb_publishable_…`; the older "anon public" key works too). It is meant to be public; the security comes from step 2.
-2. Put them in `live` at the top of `clients/happys/config.ts` (`url` and `key`). While they're empty the site runs in demo mode. Other clients: set `shop.backend` to `{ kind: 'supabase', url, anonKey }`.
+2. Put them in `live` at the top of `clients/randys/config.ts` (`url` and `key`). While they're empty the site runs in demo mode. Other clients: set `shop.backend` to `{ kind: 'supabase', url, anonKey }`.
 
 To try it on your own machine first, start the site with `VITE_SUPABASE_URL=… VITE_SUPABASE_KEY=… npm run dev`.
 

@@ -3,12 +3,12 @@ import logo from './assets/logo.svg?raw';
 import mascot from './assets/mascot.svg?raw';
 
 /**
- * HAPPY'S · Shah Hussain Road, Gujrat, Pakistan
- * Research sources and the list of things to confirm with the owner: ./research.md
- * Open the site with ?review to highlight every field marked `verify`.
+ * RANDY'S · SAMPLE SITE. The logo, address, phone numbers and delivery areas are placeholders;
+ * the menu, prices and photos are carried over from the earlier Happy's site until Randy's sends its own.
+ * Everything to replace is listed in ./research.md. Placeholders are the values containing "0000" or "Your".
  */
 
-// Happy's own food photos, cut from their Instagram posts (@happyspakistan)
+// Sample food photos from the earlier Happy's site: replace with Randy's own before real use (assets/photos/CREDITS.md)
 const photos = import.meta.glob('./assets/photos/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const photo = (name: string) => photos[`./assets/photos/${name}.webp`];
 // A looping video for every photo with the same name, made by scripts/item-videos
@@ -16,13 +16,12 @@ const videos = import.meta.glob('./assets/videos/*.mp4', { eager: true, query: '
 const clips = Object.fromEntries(
   Object.entries(videos).map(([file, url]) => [photo(file.split('/').pop()!.replace('.mp4', '')), url]).filter(([p]) => p),
 );
-// The scroll film: a 3D model of Happy's Fillet coming apart, on a transparent background
+// The scroll film: a 3D model of the Fillet coming apart, on a transparent background
 const frames = (size: 'desktop' | 'mobile') =>
   Object.entries(import.meta.glob('./assets/sequence/*/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>)
     .filter(([k]) => k.includes(`/${size}/`))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([, v]) => v);
-// Everything on this site is from Happy's own menu board (Instagram "MENU" highlight) and their posts.
 const burgerGroups = ['sauce', 'better', 'meal'];
 
 // Real orders: the Supabase project's URL and its *publishable* key (both are public; never put a secret key here).
@@ -33,17 +32,17 @@ const live = {
 };
 
 const config: ClientConfig = {
-  slug: 'happys',
-  name: 'Happy’s',
+  slug: 'randys',
+  name: 'Randy’s',
   theme: 'happy-pop',
   meta: {
-    title: 'Happy’s · Burgers & Wraps · GTS Chowk, Gujrat',
-    description: 'The sauciest, tastiest burgers and wraps in town. Fillet, Zinger, Grill and Patty burgers, Tortilla and Grill wraps. Near Bank Alfalah, GTS Chowk, Shah Hussain Road, Gujrat.',
+    title: 'Randy’s · Burgers & Wraps',
+    description: 'The sauciest, tastiest burgers and wraps in town. Fillet, Zinger, Grill and Patty burgers, Tortilla and Grill wraps.',
   },
-  logo: { svg: logo, alt: 'Happy’s' },
+  logo: { svg: logo, alt: 'Randy’s' },
   mascot,
   currency: 'Rs',
-  hashtags: ['Making you happy', '@HappysPakistan'],
+  hashtags: ['Big on burgers'],
   // no reviews section until real reviews are copied in (research.md)
   sections: ['hero', 'anatomy', 'menu', 'visit'],
   poster: {
@@ -61,26 +60,26 @@ const config: ClientConfig = {
     aka: '',
     showcaseSteps: ['The star', 'Inside', 'Stacked', 'Yours'],
     callTitle: 'Order via phone',
-    ticketFoot: 'Making you happy :)',
+    ticketFoot: 'Thank you!',
   },
   clips,
   sequence: { desktop: frames('desktop'), mobile: frames('mobile'), heroShare: 0.16, cutout: true },
 
   hero: {
-    eyebrow: 'GTS Chowk · Gujrat',
-    headline: ['Making you happy', 'Burgers', '& wraps'],
-    sub: 'The sauciest, tastiest burgers and wraps in town. Delivered door to door across Gujrat.',
+    eyebrow: 'Your city',
+    headline: ['Big on', 'Burgers', '& wraps'],
+    sub: 'The sauciest, tastiest burgers and wraps in town. Delivered door to door.',
     ctas: [
       { label: 'See the menu', href: '#menu', style: 'solid' },
       { label: 'Make it better', href: '#builder', style: 'ghost' },
     ],
     burger: 'fillet',
-    marquee: ['Choose your burger.', 'Choose a sauce.', 'Make it better.', 'Make it a meal.', 'Delivering door to door', 'Order via phone 053 353 1000'],
+    marquee: ['Choose your burger.', 'Choose a sauce.', 'Make it better.', 'Make it a meal.', 'Delivering door to door', 'Order via phone 0000 0000000'],
   },
 
   anatomy: {
     kicker: '',
-    title: 'Saucy. Crispy. Happy.',
+    title: 'Saucy. Crispy. Stacked.',
     sub: 'Our Fillet, layer by layer. Keep scrolling and it comes back together.',
     callouts: [
       { y: 0.14, side: 'right', title: 'Sesame bun', note: 'Fillet burger, Rs 620' },
@@ -93,7 +92,7 @@ const config: ClientConfig = {
   signatures: {
     kicker: '',
     navLabel: 'Favourites',
-    title: 'Happy favourites.',
+    title: 'Randy’s favourites.',
     ids: ['fillet', 'zinger', 'chicken-strips', 'burger-deal'],
   },
 
@@ -107,7 +106,7 @@ const config: ClientConfig = {
       sub: 'Start with a Fillet, then choose a sauce, make it better and make it a meal, just like our menu board.',
       item: 'fillet',
     },
-    // The option rows of their menu board, at board prices
+    // The option rows of the menu board
     groups: [
       {
         id: 'sauce', name: 'Choose a sauce', min: 0, max: 4,
@@ -142,7 +141,6 @@ const config: ClientConfig = {
       },
     ],
     footnote: 'All prices in rupees.',
-    // Exactly their Instagram "MENU" board: same sections, names and prices, nothing added
     categories: [
       {
         id: 'burgers',
@@ -157,7 +155,6 @@ const config: ClientConfig = {
           { id: 'grill-wrap', name: 'Grill Wrap', price: 640, groups: burgerGroups, photo: photo('grill-wrap') },
         ],
       },
-      // from their Instagram posts (not on the menu board)
       {
         id: 'deals',
         name: 'New & deals.',
@@ -209,9 +206,9 @@ const config: ClientConfig = {
 
   ordering: {
     mode: 'call',
-    phone: '053 353 1000',
-    tel: '+92533531000',
-    note: 'Order via phone: 053 353 1000 or 0325 353 1000',
+    phone: '0000 0000000',
+    tel: '+920000000000',
+    note: 'Order via phone: 0000 0000000',
   },
 
   // Online ordering + admin (/admin/). Everything here is a starting point the owner edits in the admin.
@@ -227,15 +224,11 @@ const config: ClientConfig = {
       orderTypes: { delivery: true, pickup: true },
       prepMins: 20,
       busyExtraMins: 15,
-      // flat Rs 100 delivery, no minimum order; the area list still needs the owner's OK (Admin → Settings)
+      // placeholder areas at a flat Rs 100, no minimum order: put the real ones in Admin → Settings
       zones: [
-        { id: 'shah-hussain', name: 'Shah Hussain Road & GTS Chowk', fee: 100, minOrder: 0, etaMins: 15 },
-        { id: 'railway-road', name: 'Railway Road & Sargodha Road', fee: 100, minOrder: 0, etaMins: 20 },
-        { id: 'kutchery', name: 'Kutchery Chowk & Rehman Shaheed Road', fee: 100, minOrder: 0, etaMins: 20 },
-        { id: 'model-town', name: 'Model Town', fee: 100, minOrder: 0, etaMins: 25 },
-        { id: 'bhimber-road', name: 'Bhimber Road', fee: 100, minOrder: 0, etaMins: 25 },
-        { id: 'jalalpur-road', name: 'Jalalpur Jattan Road', fee: 100, minOrder: 0, etaMins: 30 },
-        { id: 'uog', name: 'University of Gujrat (Hafiz Hayat)', fee: 100, minOrder: 0, etaMins: 35 },
+        { id: 'area-1', name: 'Delivery area 1', fee: 100, minOrder: 0, etaMins: 15 },
+        { id: 'area-2', name: 'Delivery area 2', fee: 100, minOrder: 0, etaMins: 20 },
+        { id: 'area-3', name: 'Delivery area 3', fee: 100, minOrder: 0, etaMins: 25 },
       ],
       freeDeliveryOver: 0,
       tax: { label: 'GST', rate: 0, inclusive: true },
@@ -245,8 +238,8 @@ const config: ClientConfig = {
         wallet: false,
         // demo accounts: the owner puts the real numbers and QR codes in Admin → Settings
         accounts: [
-          { id: 'jazzcash', provider: 'JazzCash', title: 'Happy’s', number: '0000 0000000' },
-          { id: 'easypaisa', provider: 'Easypaisa', title: 'Happy’s', number: '0000 0000000' },
+          { id: 'jazzcash', provider: 'JazzCash', title: 'Randy’s', number: '0000 0000000' },
+          { id: 'easypaisa', provider: 'Easypaisa', title: 'Randy’s', number: '0000 0000000' },
         ],
         walletTimeoutMins: 30,
       },
@@ -271,7 +264,7 @@ const config: ClientConfig = {
 
   reviews: {
     kicker: '',
-    title: 'Happy customers.',
+    title: 'What customers say.',
     // add real Google reviews (first name + initial), then put 'reviews' back in `sections`
     items: [
     ],
@@ -279,14 +272,13 @@ const config: ClientConfig = {
 
   visit: {
     kicker: '',
-    title: 'Come get happy.',
-    address: ['Near Bank Alfalah, GTS Chowk', 'Shah Hussain Road', 'Gujrat 50700'],
-    mapQuery: 'Happy\'s, Shah Hussain Road, GTS Chowk, Gujrat',
+    title: 'Come hungry.',
+    address: ['Your street address', 'Your area', 'Your city'],
+    mapQuery: '', // empty = no map until the real address is in
     phones: [
-      { label: 'Order via phone', display: '053 353 1000', tel: '+92533531000' },
-      { label: 'Mobile', display: '0325 353 1000', tel: '+923253531000' },
+      { label: 'Order via phone', display: '0000 0000000', tel: '+920000000000' },
     ],
-    // from their Facebook page: 2:00 PM to 12:00 AM
+    // placeholder hours
     hours: [
       { day: 'Monday', open: '2:00 PM', close: '12:00 AM' },
       { day: 'Tuesday', open: '2:00 PM', close: '12:00 AM' },
